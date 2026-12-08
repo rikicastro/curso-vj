@@ -93,10 +93,10 @@ button{font:inherit;cursor:pointer}
 .mod .meta{display:flex;justify-content:space-between;color:var(--mute);font-size:13px}
 .mini{height:6px;border-radius:3px;background:var(--s2);overflow:hidden;margin-bottom:10px}.mini div{height:100%;background:var(--acc)}
 .mod ol{margin:0;padding:0;list-style:none}
-.mod li a{display:flex;gap:10px;align-items:baseline;padding:7px 0;color:var(--ink);text-decoration:none;border-top:1px solid var(--line);font-size:15px}
-.dot{flex:none;width:12px;height:12px;border-radius:50%;border:2px solid var(--mute);transform:translateY(1px)}
+.mod li a{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;color:var(--ink);text-decoration:none;border-top:1px solid var(--line);font-size:15px}
+.dot{flex:none;width:12px;height:12px;border-radius:50%;border:2px solid var(--mute)}
 .dot.on{background:var(--ok);border-color:var(--ok)}
-.mod li small{margin-left:auto;color:var(--mute);white-space:nowrap}
+.mod li small{color:var(--mute);white-space:nowrap;display:grid;grid-template-columns:16px 72px;gap:8px;align-items:center;line-height:1}.mod li small .ty{justify-self:center}.mod li small{text-align:right}
 @media(max-width:560px){.next{grid-template-columns:1fr}}
 </style>
 <section class="band"><div class="wrap">
@@ -134,7 +134,7 @@ th{color:var(--lil);font-weight:600;font-size:14px}
 .side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 92px);overflow:auto;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:12px}
 .side summary{display:none}
 .side h4{margin:12px 6px 6px;font-size:13px;color:var(--lil);font-weight:600}
-.side a{display:flex;gap:8px;align-items:baseline;padding:7px 8px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px}
+.side a{display:grid;grid-template-columns:12px minmax(0,1fr) 16px;gap:10px;align-items:center;padding:7px 8px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px}
 .side a.cur{background:var(--s2);box-shadow:inset 3px 0 0 var(--acc)}
 .ltitle{font-size:clamp(28px,4vw,44px);margin:6px 0 8px}
 .lmeta{color:var(--mute);display:flex;gap:16px;flex-wrap:wrap;font-size:14px}
@@ -169,10 +169,10 @@ th{color:var(--lil);font-weight:600;font-size:14px}
 .plist button[aria-current] i{background:var(--acc);color:var(--bg)}
 .plist small{display:block;color:var(--mute);font-size:13px}
 @media(max-width:600px){.follow{margin-inline:max(4vw,16px)}.player{margin-inline:calc(-1*max(4vw,16px))}.screen{border-radius:0;border-inline:0}.now,.vnote{padding-inline:max(4vw,16px)}.plist{margin-inline:max(4vw,16px)}}
-.thead{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 20px;margin-bottom:16px}.tkey{margin:0;display:flex;gap:18px;flex-wrap:wrap;color:var(--mute);font-size:14px}.tkey .ty{margin-right:6px}
-.ty{display:inline-flex;align-items:center;color:var(--mute);margin-right:8px;vertical-align:-3px}.ty svg{width:16px;height:16px}
+.thead{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 20px;margin-bottom:16px}.tkey{margin:0;display:flex;gap:18px;flex-wrap:wrap;color:var(--mute);font-size:14px}.tkey span{display:inline-flex;align-items:center;gap:6px}
+.ty{display:inline-flex;align-items:center;color:var(--mute)}.ty svg{width:16px;height:16px}
 .ty.p{color:var(--lil)}.ty.r{color:#ffd166}
-.side a .ty{margin:0 0 0 auto;padding-left:8px}
+.side a .ty{margin:0;justify-self:center}.ty{line-height:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:3px 10px 3px 8px;border-radius:999px;margin-right:10px;border:1px solid currentColor;background:transparent!important}
 .badge svg{width:14px;height:14px}.badge.p{color:var(--lil)}.badge.r{color:#ffd166}
@@ -760,7 +760,7 @@ function lesson(id){
   const i=ALL.findIndex(l=>l.id===id);if(i<0)return show('inicio');
   const l=ALL[i],m=M[l.mi],prev=ALL[i-1],next=ALL[i+1];
   const side=document.getElementById('side');side.open=matchMedia('(min-width:901px)').matches;
-  side.innerHTML='<summary>Temario · '+Math.round(ALL.filter(x=>S.done[x.id]).length/ALL.length*100)+' %</summary>'+M.map((mm,j)=>'<h4>Módulo '+j+' · '+esc(mm.n)+'</h4>'+mm.L.map(x=>'<a href="#c'+x.id+'" class="'+(x.id===id?'cur':'')+'"><i class="dot'+(S.done[x.id]?' on':'')+'"></i><span>'+esc(num(x)+' '+x.t)+'</span>'+(x.k?ty(x):'')+'</a>').join('')).join('');
+  side.innerHTML='<summary>Temario · '+Math.round(ALL.filter(x=>S.done[x.id]).length/ALL.length*100)+' %</summary>'+M.map((mm,j)=>'<h4>Módulo '+j+' · '+esc(mm.n)+'</h4>'+mm.L.map(x=>'<a href="#c'+x.id+'" class="'+(x.id===id?'cur':'')+'"><i class="dot'+(S.done[x.id]?' on':'')+'"></i><span>'+esc(num(x)+' '+x.t)+'</span>'+ty(x)+'</a>').join('')).join('');
   const done=!!S.done[id];
   const ck=(key,txt)=>'<div class="chk"><input type="checkbox" id="s'+key.replace(':','_')+'" data-s="'+key+'"'+(S.steps[key]?' checked':'')+'><label for="s'+key.replace(':','_')+'">'+esc(txt)+'</label></div>';
   const dl=r=>'<div class="dl">'+(r.dl?dlico:link)+'<div class="t">'+esc(r.t)+'</div>'+(r.n?'<div class="n">'+esc(r.n)+'</div>':'')+'<a class="'+(r.dl?'get':'')+'" href="'+r.u+'"'+(r.dl?' download':' target="_blank" rel="noopener"')+'>'+(r.dl?'Descargar':'Abrir web')+'</a></div>';
