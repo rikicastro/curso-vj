@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Curso VJ autodidacta</title>
-<meta name="claude:search" content="Curso online de VJ y visuales en directo, de cero a escenario, en 10 módulos y 39 clases. Cada clase tiene vídeos de YouTube y del training de Resolume, pasos para practicar que se marcan y un botón de completar y seguir, con el progreso en porcentaje. Se parece a un reproductor de cursos tipo Udemy o Domestika, con una parrilla de clips al estilo de Resolume que se ilumina según avanzas.">
+<meta name="claude:search" content="Curso online de VJ y visuales en directo, de cero a escenario: 10 módulos, 58 clases y prácticas guiadas, con vídeos, descargas, pasos y comprobaciones.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800;100,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday learning, a little club night
    IDEA a Resolume clip grid: every lesson is a clip that lights up when done
-   PICTURE the lit grid of 39 cells, one column per module, with the big %
+   PICTURE the lit grid of 58 cells, one column per module, with the big %
    COLOUR night aubergine ground, tomato red accent (Klarik's posters), lilac support, green for done
    TYPE Archivo expanded 800 display + Inter text
    LAYOUT top bar with progress; home = grid + continue + modules + guide; lesson = curriculum left, lesson right; phone stacks */
@@ -19,7 +19,7 @@
 html{scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:var(--lil)}
-@media(min-width:601px){.hero p,.guide p,.guide li,.check,.deliv,.steps label,.next p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}}
+@media(min-width:601px){.hero p,.guide p,.guide li,.check,.deliv,.steps label,.next p,.obj,.fails li,.gl span,.dl .n{text-align:justify;hyphens:auto;-webkit-hyphens:auto}}
 h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:112%;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--lil);outline-offset:2px}
@@ -73,12 +73,12 @@ button{font:inherit;cursor:pointer}
 <section class="hero"><div class="wrap">
   <div>
     <h1>De cero a escenario: aprende a hacer de VJ</h1>
-    <p>20 semanas, 4-5 horas a la semana, solo con tu Mac y programas gratuitos. Cada clase: qué ver, qué hacer en el programa y cómo comprobar que te ha salido.</p>
-    <div class="big" id="bigpct">0 %<small id="count">0 de 39 clases</small></div>
+    <p>20 semanas, 4-5 horas a la semana, con tu Mac, programas gratuitos y After Effects para los loops 2D. Cada clase te dice qué ver, qué descargar, qué hacer paso a paso y cómo comprobar que te ha salido. Cada módulo acaba con una práctica guiada y un reto creativo.</p>
+    <div class="big" id="bigpct">0 %<small id="count">0 de 58 clases</small></div>
   </div>
   <div>
     <div class="grid" id="grid" aria-label="Parrilla de clases por módulo"></div>
-    <div class="legend"><span><i class="on"></i>completada</span><span><i class="nx"></i>siguiente</span><span><i></i>pendiente</span></div>
+    <div class="legend"><span><i class="on"></i>completada</span><span><i class="nx"></i>siguiente</span><span><i></i>pendiente</span><span><i class="pr"></i>práctica</span></div>
   </div>
 </div></section>
 
@@ -153,6 +153,28 @@ th{color:var(--lil);font-weight:600;font-size:14px}
 .vid.ln{display:grid;grid-template-columns:72px minmax(0,1fr);grid-template-rows:auto auto 1fr}
 .vid.ln .thumb{grid-row:1/4;aspect-ratio:auto;background:none}.vid.ln .thumb svg{width:40px;height:40px}
 @media(max-width:600px){.vids{grid-template-columns:1fr}.vid{display:grid;grid-template-columns:96px minmax(0,1fr);grid-template-rows:auto auto 1fr}.vid .thumb{grid-row:1/4;aspect-ratio:auto;min-height:100%}.vid .thumb svg{width:40px;height:40px}.vid .t{padding-top:10px}.vid .go{padding:8px 14px 12px}.vid .thumb:has(iframe){grid-column:1/3;grid-row:auto;aspect-ratio:16/9}}
+.obj{color:var(--ink);font-size:17px;margin:14px 0 0;max-width:70ch}
+.badge{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;margin-right:8px;vertical-align:2px}
+.badge.p{background:var(--lil);color:var(--bg)}.badge.r{background:#ffd166;color:var(--bg)}
+.gl{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.gl div{background:var(--s1);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.gl b{display:block;margin-bottom:2px}.gl span{color:var(--mute);font-size:15px}
+.dls{display:grid;gap:10px}
+.dl{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 14px;align-items:center;background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.dl svg{grid-row:1/3;width:40px;height:40px}
+.dl .t{font-weight:600}.dl .n{grid-column:2;color:var(--mute);font-size:14px}
+.dl a{grid-row:1/3;grid-column:3;font-size:14px;padding:8px 12px;min-height:40px;border-radius:8px;background:var(--s2);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}
+.dl a.get{background:var(--acc);color:var(--bg);font-weight:600}
+@media(max-width:600px){.dl{grid-template-columns:40px minmax(0,1fr)}.dl a{grid-row:auto;grid-column:2;justify-self:start;margin-top:6px}}
+.vid .n{padding:4px 14px 0;color:var(--mute);font-size:13px}
+.fails{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:6px 16px}
+.fails li{padding:6px 0}.fails ul{margin:0;padding-left:18px}
+.check ul{margin:0;padding:0;list-style:none}.check .chk{border-top-color:color-mix(in srgb,var(--ok) 30%,var(--line))}.check .chk:first-child{border-top:0;padding-top:0}
+.legend i.pr{border:1px dashed var(--lil);background:transparent}
+.cell.p,.cell.r{border-style:dashed;border-color:var(--lil)}
+.cell.p.on,.cell.r.on{border-style:solid;border-color:transparent}
+.tag{font-size:12px;font-weight:600;color:var(--lil);margin-left:6px;white-space:nowrap}
+.tag.r{color:#ffd166}
 .check{background:color-mix(in srgb,var(--ok) 14%,var(--s1));border:1px solid color-mix(in srgb,var(--ok) 40%,var(--line));border-radius:12px;padding:14px 16px}
 .deliv{background:color-mix(in srgb,var(--acc) 14%,var(--s1));border:1px solid color-mix(in srgb,var(--acc) 45%,var(--line));border-radius:12px;padding:14px 16px}
 .nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
@@ -167,61 +189,488 @@ th{color:var(--lil);font-weight:600;font-size:14px}
 
 <script>
 {
-const T=(p,t)=>({u:'https://resolume.com/training/'+p,t,a:'Resolume Video Training (oficial)'});
-const Y=(y,t,a)=>({y,t,a});
-const L=(u,t,a)=>({u,t,a});
-const SB='Sean Bowes',OK='Okiz LD · español',EL='elekktronaut';
+const T=(p,t,n)=>({u:'https://resolume.com/training/'+p,t,a:'Resolume Video Training (oficial, inglés)',n});
+const Y=(y,t,a,n)=>({y,t,a,n});
+const L=(u,t,a,n)=>({u,t,a,n});
+const D=(f,t,n)=>({u:'recursos/'+f,t,n,dl:1});
+const W=(u,t,n)=>({u,t,n});
+const SB='Sean Bowes · inglés',OK='Okiz LD · español',EL='elekktronaut · inglés';
+const GL={
+ clip:['Clip','Un archivo de vídeo o imagen cargado en una celda de Resolume.'],
+ loop:['Loop','Clip corto (4-16 s) que vuelve a empezar sin que se note el corte.'],
+ capa:['Capa (layer)','Fila horizontal de Resolume. Las capas de arriba se pintan encima de las de abajo, como hojas de acetato.'],
+ columna:['Columna','Fila vertical. Al pulsar su cabecera se lanzan a la vez todos sus clips, uno por capa.'],
+ deck:['Deck','Pestaña con otra rejilla de clips. Sirve para tener bancos distintos (tranquilo, intenso…).'],
+ comp:['Composición','El proyecto entero de Resolume: capas, clips, efectos y ajustes. Se guarda como archivo .avc.'],
+ salida:['Salida (output)','Lo que ve el público: la pantalla o el proyector.'],
+ efecto:['Efecto','Filtro que modifica la imagen (espejo, color, distorsión…). Se aplica a un clip, a una capa o a toda la composición.'],
+ mezcla:['Modo de mezcla','Regla para combinar una capa con las de debajo. Add suma la luz y hace desaparecer el negro.'],
+ opacidad:['Opacidad','Cuánto se ve una capa: 0 % invisible, 100 % totalmente visible.'],
+ bpm:['BPM','Pulsos por minuto: la velocidad de la música. House y techno suelen ir a 120-135.'],
+ frase:['Tiempo, compás y frase','Tiempo = cada golpe de bombo. Compás = 4 tiempos. Frase = 8 o 16 compases: la música cambia casi siempre al empezar una frase.'],
+ partes:['Intro, subida, drop y break','Partes de un tema electrónico: entrada tranquila, tensión que sube, explosión con bombo y bajo, y pausa sin bombo.'],
+ snap:['Beat Snap (cuantización)','Hace que un clip espere al siguiente tiempo o compás para entrar, así siempre cae a ritmo.'],
+ fft:['Audio reactivo (FFT)','Resolume escucha la música, la separa en graves, medios y agudos, y usa su volumen para mover un parámetro.'],
+ dxv:['DXV','Códec de vídeo de Resolume. Los clips en DXV se reproducen muy fluidos; es el formato recomendado.'],
+ codec:['Códec','La forma en que un vídeo está comprimido (H.264, ProRes, DXV…). Afecta a lo fluido que se reproduce.'],
+ alley:['Alley','Programa gratuito de Resolume para convertir vídeos a DXV.'],
+ keyframe:['Keyframe','Punto que guarda un valor en un momento. Con dos keyframes el programa anima el paso de uno a otro.'],
+ render:['Renderizar','Calcular y exportar la animación como archivo de vídeo o como secuencia de imágenes.'],
+ alfa:['Canal alfa','Transparencia guardada dentro del vídeo o la imagen: lo que no es dibujo no tapa nada.'],
+ slice:['Slice','Trozo rectangular de la composición que se envía a un sitio concreto de la salida.'],
+ pixelmap:['Pixel map','Plano que dibuja dónde está cada pantalla dentro del lienzo, con su tamaño en píxeles.'],
+ mapping:['Mapping','Ajustar la imagen a la forma de un objeto o de un escenario.'],
+ showfile:['Show file','La composición preparada para un bolo concreto, ordenada y con atajos.'],
+ generativo:['Generativo','Imagen calculada en tiempo real por el ordenador, sin ningún vídeo grabado.'],
+ nodo:['Nodo (operador)','En TouchDesigner, cada cajita que hace una cosa. Se conectan con cables para formar una red.'],
+ syphon:['Syphon','Sistema de Mac para pasar imagen en directo de un programa a otro sin grabarla.'],
+ blackhole:['BlackHole','Cable de audio virtual y gratuito: lleva el sonido del Mac a Resolume.'],
+ envelope:['Envelope','Curva que dibujas para que un parámetro cambie a lo largo del tiempo como tú quieras.'],
+ preset:['Preset','Ajuste guardado de un efecto para recuperarlo con un clic.']
+};
 const M=[
 {n:'Preparar el Mac',w:'Semana 0',L:[
- {id:'0-1',t:'Qué necesitas de verdad',m:15,v:[Y('SY7kQsyy8H8','5 Things You NEED To VJ',SB)],h:['Mira el vídeo y apunta lo que nombra.','Marca lo que ya tienes: de momento solo hacen falta el ordenador y Resolume.'],c:'Sabes qué necesitarás más adelante y qué no hace falta comprar ahora.'},
- {id:'0-2',t:'Instalar Resolume',m:30,v:[Y('xczn16YsPto','Curso Resolume Arena, cap. 1: Descarga e instalación',OK),L('https://resolume.com/download','Página de descarga de Resolume','resolume.com')],h:['Descarga Arena para Mac en resolume.com/download.','Instálalo y ábrelo. El logo y la voz que aparecen de vez en cuando son el modo demo.','Menú Composition → Settings: 1920 × 1080. Guárdala como primera_comp en Documentos/VJ/04_composiciones.'],c:'Arrastras cualquier vídeo a una celda y se reproduce al hacer clic.'},
- {id:'0-3',t:'Que Resolume oiga la música del Mac',m:30,v:[L('https://github.com/ExistentialAudio/BlackHole','BlackHole 2ch (gratis)','GitHub · ExistentialAudio')],h:['Descarga e instala BlackHole 2ch.','Abre Configuración de Audio MIDI (Aplicaciones → Utilidades).','Pulsa + abajo a la izquierda → Crear dispositivo de salida múltiple. Marca tus altavoces o cascos y BlackHole 2ch.','Clic derecho en ese dispositivo → Usar este dispositivo para la salida de sonido.','En Resolume: Arena → Preferences → Audio, elige BlackHole 2ch como entrada. Acepta el permiso de micrófono si lo pide.','Pon una sesión larga en el navegador o en Spotify.'],c:'Sigues oyendo la música y BlackHole aparece como entrada en Preferences → Audio. En la clase 3.2 harás que algo reaccione a ella.'},
- {id:'0-4',t:'Tu biblioteca de clips gratis',m:60,v:[Y('nH8JK_b3iVI','Visuales gratis para VJ: 20 páginas',OK),L('https://freevjloops.net/','freevjloops.net (visualprime, DXV)','CC BY-ND 4.0'),L('https://vjgalaxy.com/products/free-sample-vj-loops-pack','VJ Galaxy: más de 70 loops gratis','uso comercial incluido'),L('https://nebmotion.co.uk/vj-loops/free/','Neb Motion: túneles y atardeceres retro','Creative Commons')],h:['Ya tienes el pack ABSTRAKT (22 clips DXV) en Documentos/VJ/01_loops_ajenos/visualprime_ABSTRAKT.','Baja también triangles & quads y glitched up lines (freevjloops.net), los dos de VJ Galaxy y dos de Neb Motion. Déjalos en Descargas y pídeme que los ordene.','Los .rar se abren con The Unarchiver (gratis en la App Store).','Si un pack viene en MP4, conviértelo a DXV con Alley (en la página de descargas de Resolume): arrastra, elige DXV3, convierte.','Apunta autor y licencia de cada pack en 01_loops_ajenos/LICENCIAS.txt.'],c:'En el navegador de archivos de Resolume ves las miniaturas de tus packs.',d:'Resolume abierto, un clip de ABSTRAKT moviéndose, la música entrando por BlackHole y los packs ordenados.'}]},
+ {id:'0-0',t:'Cómo funciona este curso',m:15,o:'Saber qué vas a aprender, cómo es cada clase y qué hacer cuando te atasques.',v:[],h:[
+  'Un VJ pone imágenes en directo al ritmo de la música, como un DJ pero con vídeo. Este curso te lleva de no saber nada a tocar un set de 1 hora con contenido tuyo.',
+  'Cada clase tiene el mismo orden: Objetivo, Palabras nuevas, Ver (vídeos), Descargas, Hacer (pasos), Si algo falla y Comprueba.',
+  'Regla de oro: haz los pasos a la vez que el vídeo, con Resolume abierto. Pausa el vídeo cada vez que el profesor haga algo y repítelo tú.',
+  'Marca cada paso cuando lo termines. Pulsa «Completar y seguir» solo cuando cumplas lo que dice Comprueba.',
+  'Las clases marcadas como «Práctica guiada» te dicen exactamente qué hacer. Las de «Reto creativo» te dan una idea y tú decides cómo hacerla.',
+  'Tu carpeta de trabajo es Documentos/VJ. Dentro hay 01_loops_ajenos, 02_loops_propios, 03_proyectos, 04_composiciones, 05_grabaciones y 06_referencias.',
+  'Si te atascas: lee «Si algo falla», busca tu pregunta en r/resolume o en el foro de Resolume, o pregúntame copiando el mensaje de error.'],
+  c:'Sabes qué es un VJ, cómo es cada clase y dónde está tu carpeta de trabajo.'},
+ {id:'0-1',t:'Qué necesitas de verdad',m:15,o:'Saber qué hace falta para empezar (casi nada) y qué podrás comprar más adelante.',v:[Y('SY7kQsyy8H8','5 Things You NEED To VJ',SB,'Míralo con subtítulos en español: rueda dentada de YouTube → Subtítulos → Traducción automática → Español.')],h:[
+  'Mira el vídeo y apunta en un papel las 5 cosas que nombra.',
+  'Tacha las que no te hacen falta ahora: para este curso basta con tu Mac, unos auriculares, programas gratuitos y After Effects (módulo 5).',
+  'Guarda la lista. Un controlador MIDI o un disco externo solo tienen sentido a partir del módulo 4.'],
+  c:'Sabes qué necesitarás más adelante y que de momento no tienes que comprar nada.'},
+ {id:'0-2',t:'Instalar Resolume',m:30,o:'Tener Resolume Arena funcionando y tu primera composición guardada.',g:['comp','clip','salida'],v:[Y('xczn16YsPto','Curso Resolume Arena, cap. 1: Descarga e instalación',OK)],r:[W('https://resolume.com/download','Página de descarga de Resolume','Descarga Arena para Mac. Es la versión de prueba, sin límite de tiempo.')],h:[
+  'Entra en resolume.com/download y pulsa el botón de descarga de Arena para macOS.',
+  'Abre el archivo .dmg descargado y arrastra Resolume Arena a la carpeta Aplicaciones.',
+  'Abre Resolume Arena desde Aplicaciones. Si el Mac avisa de que viene de internet, pulsa Abrir.',
+  'Verás una rejilla de celdas: eso es la composición. El logo de Resolume y una voz que aparecen de vez en cuando son normales en la versión de prueba.',
+  'Menú Composition → Settings. En Size elige 1920 × 1080 y en Name escribe primera_comp. Cierra la ventana.',
+  'Menú Composition → Save As. Guárdala en Documentos/VJ/04_composiciones.'],
+  f:['No se abre y dice que el desarrollador no está verificado: Ajustes del Sistema → Privacidad y seguridad → baja hasta el aviso de Resolume → Abrir igualmente.','Va muy lento: cierra el navegador y otros programas pesados mientras practicas.'],
+  c:'Resolume se abre, la composición se llama primera_comp, mide 1920 × 1080 y está guardada en 04_composiciones.'},
+ {id:'0-3',t:'Que Resolume oiga la música del Mac',m:30,o:'Conseguir que la música que suena en el Mac entre en Resolume, para que luego las imágenes puedan reaccionar a ella.',g:['blackhole'],v:[],r:[W('https://existential.audio/blackhole/','BlackHole 2ch','Gratis. Te pide nombre y email y te envía el enlace de descarga. Elige la versión 2ch.'),D('pista_practica_128bpm.mp3','Pista de práctica (128 BPM, 4:15)','Hecha para este curso. Guárdala en Documentos/VJ/06_referencias. Sus partes: intro 0:00, subida 0:30, drop 1:00, break 2:00, subida 2:30, drop 2:45, cierre 3:45.')],h:[
+  'Descarga BlackHole 2ch e instálalo como cualquier programa. Puede que te pida reiniciar.',
+  'Abre Configuración de Audio MIDI (Aplicaciones → Utilidades).',
+  'Abajo a la izquierda pulsa + → Crear dispositivo de salida múltiple.',
+  'En la lista de la derecha marca dos casillas: tus altavoces o auriculares y BlackHole 2ch. Así la música va a la vez a tus oídos y a Resolume.',
+  'Clic derecho sobre ese dispositivo → Usar este dispositivo para la salida de sonido.',
+  'En Resolume: menú Arena → Preferences → pestaña Audio. En el dispositivo de entrada (arriba a la derecha) elige BlackHole 2ch.',
+  'Si el Mac pide permiso de micrófono para Resolume, acéptalo.',
+  'Descarga la pista de práctica y ponla a sonar con Música o QuickTime.'],
+  f:['No oyes nada: en Configuración de Audio MIDI, revisa que tus auriculares estén marcados en la salida múltiple.','El volumen del Mac no se puede cambiar: es normal con la salida múltiple. Baja el volumen en el reproductor.','Resolume no muestra BlackHole: ciérralo y vuelve a abrirlo después de instalar BlackHole.','Para volver al sonido normal: clic derecho en tus altavoces → Usar este dispositivo para la salida de sonido.'],
+  c:'Oyes la pista y en Preferences → Audio aparece BlackHole 2ch como entrada. En la clase 3.2 harás que algo reaccione a ella.'},
+ {id:'0-4',t:'Tu biblioteca de clips gratis',m:60,o:'Tener varios packs de loops gratuitos ordenados en tu carpeta y listos en Resolume.',g:['loop','dxv','codec','alley'],v:[Y('nH8JK_b3iVI','Visuales gratis para VJ: 20 páginas',OK)],r:[W('https://freevjloops.net/','freevjloops.net (visualprime)','Packs en DXV. Licencia CC BY-ND 4.0: puedes usarlos, sin modificar el archivo original.'),W('https://nebmotion.co.uk/vj-loops/free/','Neb Motion: túneles, geometría y atardeceres retro','Creative Commons, uso comercial permitido. Cada pack tiene 10 loops.'),W('https://vjgalaxy.com/products/free-sample-vj-loops-pack','VJ Galaxy: más de 70 loops gratis','Uso comercial incluido.'),W('https://ahbl.gumroad.com/','All Hell Breaks Loops','Varios packs gratis en DXV3. Escribe 0 en el precio y pulsa I want this.'),W('https://beeple.gumroad.com/','Beeple','Loops sueltos en 1080p con Creative Commons. Escribe 0 en el precio.'),W('https://resolume.com/download','Alley (en la página de descargas de Resolume)','Convierte cualquier vídeo a DXV.'),W('https://apps.apple.com/app/the-unarchiver/id425424353','The Unarchiver','Abre archivos .rar y .7z.')],h:[
+  'Ya tienes el pack ABSTRAKT (22 clips) en Documentos/VJ/01_loops_ajenos/visualprime_ABSTRAKT.',
+  'Descarga dos packs de Neb Motion y uno de All Hell Breaks Loops. Déjalos en Descargas y pídeme que los ordene, o crea tú una carpeta por pack dentro de 01_loops_ajenos.',
+  'Si un pack viene en .rar, ábrelo con The Unarchiver.',
+  'Instala Alley. Si un pack está en MP4 o MOV que no sea DXV: abre Alley, arrastra los vídeos, elige DXV3 Normal Quality y pulsa Convert.',
+  'En Resolume, en el panel de la derecha abajo, pestaña Files, navega hasta 01_loops_ajenos.',
+  'Abre 01_loops_ajenos/LICENCIAS.txt y apunta autor, web y licencia de cada pack nuevo.'],
+  f:['Un clip no se reproduce o va a saltos: conviértelo a DXV con Alley.','No encuentras la carpeta en Resolume: en Files usa el desplegable de arriba para ir a tu carpeta de usuario → Documentos → VJ.'],
+  c:'En la pestaña Files de Resolume ves las miniaturas de al menos 3 packs, y LICENCIAS.txt tiene una línea por pack.'},
+ {id:'0-P',t:'Comprobación del equipo',k:'p',m:20,o:'Confirmar que todo funciona antes de empezar: vídeo, sonido y carpeta.',v:[],r:[D('pista_practica_128bpm.mp3','Pista de práctica (128 BPM)','La usarás en muchas prácticas del curso.')],h:[
+  'Abre primera_comp desde Composition → Open.',
+  'Arrastra desde Files un clip de ABSTRAKT a la primera celda de la capa de abajo.',
+  'Haz clic en su miniatura. Se ve moviéndose en el monitor Output.',
+  'Pon la pista de práctica a sonar.',
+  'En Preferences → Audio, mira el medidor de la entrada: debe moverse con la música.',
+  'Guarda con Cmd + S.'],
+  c:['El clip se mueve.','La música suena en tus auriculares.','El medidor de BlackHole se mueve con el bombo.','La composición está guardada.'],
+  d:'Resolume abierto, un clip moviéndose, la música entrando por BlackHole y los packs ordenados.'}]},
 {n:'La interfaz',w:'Semanas 1-2',L:[
- {id:'1-1',t:'Primer vistazo',m:45,v:[Y('U-oZYkVO4wM','Resolume Quick Start Guide',SB),Y('7BYb8OprUS0','Cap. 2: Herramientas',OK)],h:['Mira los dos vídeos.','Abre Resolume y localiza sin ayuda: la vista previa de la salida, las capas (filas), las columnas, el panel del clip seleccionado y el navegador de archivos y efectos.'],c:'Sabes decir en voz alta para qué sirve cada zona.'},
- {id:'1-2',t:'Lanzar clips y jugar con capas',m:60,v:[T('2/8/42','1.1 Loading Content'),T('2/8/43','1.2 Triggering a Clip'),T('2/8/44','1.3 Layer Opacity & Ejecting a Clip')],h:['Arrastra 4 clips de ABSTRAKT a la capa 1 y 4 de otro pack a la capa 2.','Lanza un clip de cada capa y baja la opacidad de la capa 2 al 50 %.','Vacía una capa (eject) y vuelve a lanzarla.','Con música, cambia de clip solo al empezar una frase musical (cada 8 o 16 tiempos).'],c:'Cambias de clip sin mirar el ratón y sin dejar la pantalla en negro.'},
- {id:'1-3',t:'Composición, decks y salida',m:60,v:[Y('rG_8jaScP8o','Cap. 3: Nueva composición',OK),Y('eoHlDXfqYes','Cap. 4: Decks',OK),T('2/8/46','1.5 Output'),T('2/8/47','1.6 Resolution')],h:['Crea dos decks (pestañas de abajo): Tranquilo e Intenso.','Llena cada uno con los clips que encajen.','Abre la salida en una ventana (menú Output) para verla como el público.'],c:'Pasas de un deck a otro en mitad de un tema sin cortes.'},
- {id:'1-4',t:'Capas con función y modos de mezcla',m:90,v:[Y('gyrIfLlVIJ4','Cap. 5: Grupos, layers y columnas',OK),Y('7dLsPXRgvg8','Cap. 6: Clips',OK),Y('RbPXb7cSIAs','Learn Groups in Resolume',SB),T('2/9/51','2.3 Layer Structure'),T('2/9/52','2.4 Blending'),T('2/9/53','2.5 Basic Layered Composition')],h:['Monta 4 capas × 8 columnas. Capa 1, fondo: texturas lentas.','Capa 2, movimiento: túneles, espirales.','Capa 3, figura: formas que destacan.','Capa 4, acentos: destellos o líneas, en modo Add para que el negro desaparezca.','En la capa 3 prueba Add, Multiply, Screen y Difference y apunta qué hace cada uno.'],c:'Cada columna, lanzada de golpe, da una imagen equilibrada sin tocar nada más.',d:'5 minutos grabados sobre un tema, cambiando de columna con las frases (grabación de Resolume o Cmd + Mayús + 5).'}]},
+ {id:'1-1',t:'Primer vistazo',m:45,o:'Saber dónde está cada parte de la pantalla de Resolume.',g:['capa','columna','comp'],v:[Y('U-oZYkVO4wM','Resolume Quick Start Guide',SB),Y('7BYb8OprUS0','Cap. 2: Herramientas',OK)],h:[
+  'Mira primero el vídeo de Okiz LD (en español) y después el de Sean Bowes.',
+  'Abre primera_comp y busca cada zona: la barra de arriba con el BPM; la rejilla de capas (filas) y columnas; los monitores Output y Preview; el panel de propiedades, que cambia según lo que selecciones (Composition, Layer o Clip); y el navegador con las pestañas Files, Sources y Effects.',
+  'Haz clic en el nombre de una capa: el panel de abajo muestra sus propiedades. Haz clic en un clip y muestra las del clip.',
+  'Señala con el dedo cada zona y di en voz alta para qué sirve.'],
+  c:'Sabes señalar las capas, las columnas, la vista previa, el panel de propiedades y el navegador de archivos y efectos.'},
+ {id:'1-2',t:'Lanzar clips y jugar con capas',m:60,o:'Cargar clips, lanzarlos, mezclar dos capas y vaciarlas.',g:['opacidad','frase'],v:[T('2/8/42','1.1 Loading Content'),T('2/8/43','1.2 Triggering a Clip'),T('2/8/44','1.3 Layer Opacity & Ejecting a Clip')],h:[
+  'Arrastra 4 clips de ABSTRAKT a la capa 1 (la de abajo), uno en cada celda.',
+  'Arrastra 4 clips de otro pack a la capa 2.',
+  'Haz clic en un clip de cada capa. Verás la capa 2 encima de la 1.',
+  'En la tira de la capa 2, baja su fader de opacidad hasta la mitad: ahora ves las dos mezcladas.',
+  'Pulsa la X grande a la izquierda de la capa 2 para vaciarla. Vuelve a lanzar uno de sus clips.',
+  'Pon la pista de práctica. Cuenta en voz alta «1, 2, 3, 4» con cada bombo. Cambia de clip solo cuando llegues al 1 de cada 8 compases.'],
+  f:['Un clip sale en negro: puede que esté en una capa con la opacidad a cero; sube su fader.'],
+  c:'Cambias de clip sin mirar el ratón y nunca dejas la pantalla en negro sin querer.'},
+ {id:'1-3',t:'Composición, decks y salida',m:60,o:'Organizar los clips en bancos y ver la salida como la verá el público.',g:['deck','salida'],v:[Y('rG_8jaScP8o','Cap. 3: Nueva composición',OK),Y('eoHlDXfqYes','Cap. 4: Decks',OK),T('2/8/46','1.5 Output'),T('2/8/47','1.6 Resolution')],h:[
+  'Menú Deck → New. Aparece un deck nuevo en la barra de botones que hay justo debajo de las capas.',
+  'Renombra el primer deck como Tranquilo y el segundo como Intenso (menú Deck → Rename).',
+  'Llena cada deck con 6-8 clips que encajen con su nombre.',
+  'Menú Output → Windowed: la salida aparece en una ventana aparte. Colócala a un lado.',
+  'Pasa de un deck a otro mientras suena la pista. El clip que se está viendo sigue sonando hasta que lances otro.',
+  'Para quitar la ventana de salida: Output → Disabled (o Cmd + Mayús + D si se queda a pantalla completa).'],
+  c:'Pasas de Tranquilo a Intenso en mitad de la pista sin que la salida se corte.'},
+ {id:'1-4',t:'Capas con función y modos de mezcla',m:90,o:'Dar un papel fijo a cada capa y entender los modos de mezcla.',g:['mezcla'],v:[Y('gyrIfLlVIJ4','Cap. 5: Grupos, layers y columnas',OK),Y('7dLsPXRgvg8','Cap. 6: Clips',OK),Y('RbPXb7cSIAs','Learn Groups in Resolume',SB),T('2/9/51','2.3 Layer Structure'),T('2/9/52','2.4 Blending'),T('2/9/53','2.5 Basic Layered Composition')],h:[
+  'Crea una composición nueva (Composition → New) y guárdala como capas_01.',
+  'Añade capas con Layer → New (o Cmd + L) hasta tener 4.',
+  'Capa 1 (abajo), fondo: 8 clips de texturas lentas.',
+  'Capa 2, movimiento: 8 túneles o espirales.',
+  'Capa 3, figura: 8 formas que destaquen sobre negro.',
+  'Capa 4, acentos: 8 destellos o líneas. Su modo de mezcla es el desplegable de la tira de la capa (pone Add): déjalo en Add para que el negro desaparezca.',
+  'En la capa 3 prueba Add, Multiply, Screen y Difference. Apunta en un papel qué hace cada uno.',
+  'Haz clic en la cabecera de cada columna (arriba) para lanzar sus 4 clips de golpe.'],
+  c:'Cada columna, lanzada de golpe, da una imagen equilibrada sin tocar nada más.'},
+ {id:'1-P',t:'Sigue la pista',k:'p',m:45,o:'Lanzar columnas en el momento exacto en que cambia la música, siguiendo un guion.',v:[],r:[D('pista_practica_128bpm.mp3','Pista de práctica (128 BPM)','Las marcas de tiempo de esta práctica son de esta pista.')],h:[
+  'Abre capas_01. Ordena las columnas por energía: 1 y 2 muy tranquilas, 3 y 4 medias, 5 y 6 intensas, 7 casi negra, 8 la más brillante.',
+  '0:00 intro: lanza la columna 1. A los 0:15, la 2.',
+  '0:30 subida: columna 3. A los 0:45, la 4.',
+  '1:00 drop: columna 5. Cambia entre 5 y 6 cada 15 segundos.',
+  '2:00 break: columna 7, la casi negra.',
+  '2:30 segunda subida: columna 4.',
+  '2:45 segundo drop: columna 8, la más brillante. Alterna con la 6.',
+  '3:45 cierre: vuelve a la 1 y a los 4:10 vacía todas las capas.',
+  'Repítelo tres veces. La tercera, sin mirar el reloj: guíate solo por el oído.'],
+  c:['Cada cambio cae justo en el bombo.','El drop se nota en pantalla.','En el break la pantalla se calma.','La tercera vez lo haces sin reloj.']},
+ {id:'1-R',t:'Tres estados de ánimo con un solo pack',k:'r',m:45,o:'Sacar tres sensaciones distintas de los mismos clips.',v:[],h:[
+  'Usa solo el pack ABSTRAKT.',
+  'Monta tres columnas: «calma», «tensión» y «euforia». Tú decides qué clips y qué modos de mezcla.',
+  'Puedes cambiar la opacidad de cada capa, pero no uses efectos todavía.',
+  'Pon una canción que te guste y toca las tres columnas en el orden que te pida la música.',
+  'Graba la pantalla con Cmd + Mayús + 5 → Grabar ventana → la ventana de salida.'],
+  c:['Alguien que vea la grabación sin sonido distingue las tres sensaciones.'],
+  d:'5 minutos grabados sobre un tema, cambiando de columna con las frases.'}]},
 {n:'Efectos y color',w:'Semanas 3-4',L:[
- {id:'2-1',t:'Efectos y fuentes',m:90,v:[Y('BwispjCwYD8','Cap. 12: Efectos y sources',OK),T('2/8/45','1.4 Apply an Effect'),Y('L3Mqal5Zpwc','5 FX VJs Can\'t Ignore',SB)],h:['Arrastra Mirror a un clip, luego a la capa y luego a la composición. Observa el alcance de cada uno.','Pon Wave Warp y Kaleidoscope en un clip y cambia su orden arrastrándolos.','Lanza una fuente generativa (pestaña Sources) en vez de un vídeo.','Marca con el corazón tus 5 efectos favoritos.'],c:'Sabes explicar por qué un efecto en la composición afecta a todo y en un clip solo a ese clip.'},
- {id:'2-2',t:'Componer la imagen',m:60,v:[T('2/9/49','2.1 Composition'),T('2/9/50','2.2 Alignment'),T('2/9/54','2.6 Transformation'),T('2/9/55','2.7 Symmetry'),T('2/9/56','2.8 Positive & Negative Space'),T('2/9/57','2.9 Generative Content')],h:['Con un solo clip haz una versión centrada y simétrica (Mirror).','Otra con mucho espacio negro (escala pequeña, como un símbolo).','Otra que llene la pantalla (Tile).'],c:'En las tres la mirada sabe adónde ir.'},
- {id:'2-3',t:'Color',m:60,v:[T('2/10/58','3.1 Contrast'),T('2/10/59','3.2 Color Picker and HSB'),T('2/10/60','3.3 RGBA, Additive, Subtractive'),T('2/10/61','3.4 Uniformity'),T('2/10/62','3.5 Color Schemes'),Y('McVYflZJCkk','5 Color Effects VJs NEED to Use',SB),Y('pCn67bU4FCg','Resolume Color Controls',SB)],h:['Coge 4 clips de packs distintos.','Con Colorize, Hue Rotate y Levels haz que parezcan del mismo show.','Repite con una segunda paleta.'],c:'Lanzas los 4 seguidos y no se nota que vienen de sitios distintos.'},
- {id:'2-4',t:'Animar parámetros: «de esto a esto»',m:90,v:[T('2/11/66','4.4 Parameter Animation'),Y('SHtB7kOHMrc','Resolume Envelopes',SB)],h:['Pon una imagen quieta (un tablero de ajedrez, como en la masterclass de Klarik) en una celda.','Añade Wave Warp y anima su intensidad en modo BPM para que suba y baje cada 4 tiempos.','Añade Displace o Edge Detection y anima otro parámetro cada 8 tiempos.','Prueba un envelope: una curva que dibujas tú dentro del clip.','Repite con una foto tuya y con un logo.'],c:'Las tres imágenes quietas parecen vídeos y se mueven al ritmo.',d:'Las 3 animaciones en tu composición y un vídeo de 1 minuto enseñándolas.'}]},
+ {id:'2-1',t:'Efectos y fuentes',m:90,o:'Aplicar efectos en el sitio correcto y usar fuentes generativas.',g:['efecto','generativo','preset'],v:[Y('BwispjCwYD8','Cap. 12: Efectos y sources',OK),T('2/8/45','1.4 Apply an Effect'),Y('L3Mqal5Zpwc','5 FX VJs Can\'t Ignore',SB)],h:[
+  'Los efectos están en la pestaña Effects (abajo a la derecha). Escribe Mirror en el buscador.',
+  'Arrastra Mirror sobre un clip: solo cambia ese clip.',
+  'Arrastra Mirror al panel de la capa (donde dice Drop effect or mask here): cambia todo lo que suene en esa capa.',
+  'Arrastra Mirror al panel de Composition: cambia toda la imagen.',
+  'Pon Wave Warp y Kaleidoscope en un mismo clip. Arrastra uno encima del otro por su nombre para cambiar el orden y mira cómo cambia el resultado.',
+  'Ve a la pestaña Sources y arrastra una fuente a una celda vacía (por ejemplo, Gradient o Checkered). Es imagen generada en directo, sin vídeo.',
+  'Marca con el corazón tus 5 efectos favoritos: aparecerán en la pestaña de favoritos.',
+  'Ajusta un efecto hasta que te guste. En el desplegable Preset que hay encima de sus parámetros elige Save y ponle nombre.'],
+  c:'Sabes explicar por qué un efecto en la composición afecta a todo y en un clip solo a ese clip.'},
+ {id:'2-2',t:'Componer la imagen',m:60,o:'Colocar la imagen para que la mirada sepa adónde ir.',v:[T('2/9/49','2.1 Composition'),T('2/9/50','2.2 Alignment'),T('2/9/54','2.6 Transformation'),T('2/9/55','2.7 Symmetry'),T('2/9/56','2.8 Positive & Negative Space'),T('2/9/57','2.9 Generative Content')],h:[
+  'Elige un solo clip con una forma clara.',
+  'Versión 1, simetría: añade Mirror y busca una imagen centrada.',
+  'Versión 2, espacio negro: en el panel del clip, baja Scale hasta que la forma sea pequeña como un símbolo.',
+  'Versión 3, llenar: añade Tile y sube el número de repeticiones.',
+  'Pon cada versión en una columna y lánzalas seguidas.'],
+  c:'En las tres versiones la mirada sabe adónde ir.'},
+ {id:'2-3',t:'Color',m:60,o:'Hacer que clips de sitios distintos parezcan del mismo show.',v:[T('2/10/58','3.1 Contrast'),T('2/10/59','3.2 Color Picker and HSB'),T('2/10/60','3.3 RGBA, Additive, Subtractive'),T('2/10/61','3.4 Uniformity'),T('2/10/62','3.5 Color Schemes'),Y('McVYflZJCkk','5 Color Effects VJs NEED to Use',SB),Y('pCn67bU4FCg','Resolume Color Controls',SB)],r:[W('https://color.adobe.com/es/create/color-wheel','Adobe Color','Gratis. Elige 3 colores con la regla Análogo o Complementario y apunta sus códigos.')],h:[
+  'Elige 3 colores en Adobe Color y apúntalos.',
+  'Coge 4 clips de packs distintos y ponlos en una misma capa.',
+  'Arrastra Colorize a la capa y ajústalo al primer color de tu paleta.',
+  'Si alguno queda muy oscuro o muy claro, añade Levels en ese clip.',
+  'Prueba Hue Rotate en la capa para pasar a tu segundo color.',
+  'Guarda los ajustes como preset (desplegable Preset → Save).'],
+  c:'Lanzas los 4 clips seguidos y no se nota que vienen de sitios distintos.'},
+ {id:'2-4',t:'Animar parámetros: «de esto a esto»',m:90,o:'Hacer que una imagen quieta parezca un vídeo que se mueve al ritmo.',g:['envelope','bpm'],v:[T('2/11/66','4.4 Parameter Animation'),Y('SHtB7kOHMrc','Resolume Envelopes',SB)],r:[D('tablero_ajedrez_1920x1080.png','Tablero de ajedrez 1920 × 1080','La imagen con la que empieza la masterclass de Klarik. Guárdala en 06_referencias.')],h:[
+  'Arrastra el tablero de ajedrez a una celda y lánzalo.',
+  'Añade Wave Warp al clip.',
+  'Junto a cada parámetro hay una rueda dentada gris. Pulsa la de la intensidad de Wave Warp y cambia el modo a BPM Sync.',
+  'Elige 4 tiempos y el modo ping-pong: la onda sube y baja cada 4 tiempos.',
+  'Añade Edge Detection o Displace y anima otro parámetro con BPM Sync de 8 tiempos.',
+  'Prueba un envelope: en el menú de la rueda dentada elige la opción de envelope y dibuja una curva.',
+  'Repite el proceso con una foto tuya y con un logo.'],
+  c:'Las tres imágenes quietas parecen vídeos y se mueven al ritmo.'},
+ {id:'2-P',t:'Receta: el túnel de cristal',k:'p',m:45,o:'Seguir una receta exacta de efectos para entender cómo se combinan.',v:[],h:[
+  'En una celda vacía, pon la fuente Checkered (pestaña Sources). Si no la encuentras, usa el tablero de ajedrez de la clase 2.4.',
+  'Añade Kaleidoscope: los cuadros se convierten en un mandala.',
+  'Añade Infinite Zoom debajo de Kaleidoscope: ahora parece que avanzas por un túnel.',
+  'Añade Hue Rotate y anima su parámetro con BPM Sync de 16 tiempos: el color gira lentamente.',
+  'Añade Feedback al final y súbelo poco a poco hasta que veas estelas, sin que la imagen se queme en blanco.',
+  'Cambia el orden de Kaleidoscope e Infinite Zoom y fíjate en la diferencia.',
+  'Copia el clip (Cmd + C) y pégalo (Cmd + V) en una celda que reserves para tus favoritos: se copia con todos sus efectos.'],
+  c:['Se ve un túnel que avanza.','El color cambia despacio y a ritmo.','Las estelas no queman la imagen.','Sabes explicar qué cambia al cambiar el orden.']},
+ {id:'2-R',t:'Tu foto en 10 versiones',k:'r',m:60,o:'Sacar todo el partido a una sola imagen.',v:[],h:[
+  'Elige una foto tuya del móvil (pásala al Mac con AirDrop).',
+  'Haz 10 versiones distintas en 10 columnas: simetrías, colores, animaciones, mezclas con loops.',
+  'Regla: cada versión usa como máximo 3 efectos.',
+  'Toca las 10 sobre la pista de práctica.'],
+  c:['Ninguna de las 10 versiones se parece a otra.','Todas se mueven a ritmo.'],
+  d:'Las 3 animaciones de la clase 2.4 y un vídeo de 1 minuto con tus 10 versiones.'}]},
 {n:'Ritmo',w:'Semanas 5-6',L:[
- {id:'3-1',t:'BPM y cuantización',m:90,v:[T('2/11/63','4.1 Video Playback'),T('2/11/64','4.2 BPM Sync'),T('2/11/65','4.3 Quantization')],h:['Pon un tema de house o techno (120-128 BPM).','Pulsa Tap al ritmo del bombo 8 veces y ajusta con Resync para cuadrar el primer tiempo.','En 4 clips cambia la reproducción de Timeline a BPM Sync y elige cuántos tiempos dura cada uno (4, 8, 16).','Activa la cuantización para que los clips entren justo en el siguiente tiempo.'],c:'Sin sonido, alguien que mire la pantalla podría marcar el ritmo con el pie.'},
- {id:'3-2',t:'Audio reactivo',m:60,v:[T('2/11/67','4.5 Audio Reactive'),Y('NjrRpdk9tFE','Resolume Audio Reactive Visuals',SB)],h:['Con la música entrando por BlackHole, asigna el audio al parámetro Scale de la capa de figura.','Ajusta la banda a los graves para que salte con el bombo y regula la ganancia.','Haz lo mismo con la opacidad de la capa de acentos, pero con los agudos.'],c:'La figura late con el bombo y los destellos van con los platillos sin que toques nada.'},
- {id:'3-3',t:'Acordes visuales y acentos',m:90,v:[T('2/11/68','4.6 Visual Chords'),T('2/11/69','4.7 Accents')],h:['Prepara 4 columnas que sean combinaciones cerradas para lanzar de golpe.','Prepara 3 acentos (Strobe, Invert, cambio brusco de escala), cada uno en una tecla.','Escucha 3 temas y apunta en papel qué harás en intro, subida, drop y break.','Tócalos siguiendo tu papel.'],c:'El drop se nota en pantalla, y el break también.',d:'Un tema completo de 4-5 minutos sincronizado y grabado con audio.'}]},
+ {id:'3-1',t:'BPM y cuantización',m:90,o:'Hacer que los clips vayan exactamente al ritmo de la música.',g:['frase','snap'],v:[T('2/11/63','4.1 Video Playback'),T('2/11/64','4.2 BPM Sync'),T('2/11/65','4.3 Quantization')],h:[
+  'Pon la pista de práctica: va a 128 BPM.',
+  'En la barra central de arriba, haz clic en el número del BPM y escribe 128.',
+  'Cuando suene el primer bombo de un compás, pulsa Resync. Si se va desfasando, usa los botones + y − para corregir.',
+  'Con una pista de la que no sepas el BPM, pulsa Tap al ritmo del bombo 8 veces.',
+  'Selecciona un clip. En su panel, cambia el desplegable de reproducción de Timeline a BPM Sync y pon 8 tiempos (2 compases).',
+  'Haz lo mismo con 3 clips más: uno a 4 tiempos, otro a 8 y otro a 16.',
+  'Menú Composition → Beat Snap → 1 Bar: los clips esperan al siguiente compás para entrar.'],
+  c:'Sin sonido, alguien que mire la pantalla podría marcar el ritmo con el pie.'},
+ {id:'3-2',t:'Audio reactivo',m:60,o:'Que las imágenes reaccionen solas a los graves y a los agudos.',g:['fft'],v:[T('2/11/67','4.5 Audio Reactive'),Y('NjrRpdk9tFE','Resolume Audio Reactive Visuals',SB)],h:[
+  'Comprueba que la música entra por BlackHole (clase 0.3).',
+  'Selecciona la capa de figura. Busca su parámetro Scale (en Transform).',
+  'Pulsa la rueda dentada gris de Scale y elige External FFT.',
+  'Pulsa la flechita gris para ver todas las opciones. Elige L (graves).',
+  'Sube Gain hasta que la figura salte con el bombo sin quedarse grande todo el rato. Ajusta Fall para que vuelva más rápido o más lento.',
+  'Haz lo mismo con la opacidad de la capa de acentos, pero con H (agudos).'],
+  f:['No se mueve nada: revisa Preferences → Audio y que el medidor se mueva.','Se queda siempre al máximo: baja Gain.'],
+  c:'La figura late con el bombo y los destellos van con los platillos sin que toques nada.'},
+ {id:'3-3',t:'Acordes visuales y acentos',m:90,o:'Preparar golpes que lanzas en los momentos fuertes.',g:['partes'],v:[T('2/11/68','4.6 Visual Chords'),T('2/11/69','4.7 Accents')],h:[
+  'Prepara 4 columnas que sean combinaciones cerradas para lanzar de golpe.',
+  'Añade 3 acentos a la composición: Strobe, Invert RGB y un Transform con mucha escala. Déjalos apagados con su botón B.',
+  'Shortcuts → Edit Keyboard (Cmd + Mayús + K). La pantalla se vuelve azul.',
+  'Haz clic en el botón B de Strobe y pulsa Z. Repite con Invert (X) y Transform (C). Pulsa Escape para salir.',
+  'En el panel Shortcuts (abajo a la derecha) pon esas teclas en modo Piano: el efecto solo se activa mientras mantienes la tecla.',
+  'Escucha 3 temas y apunta en papel qué harás en intro, subida, drop y break.'],
+  c:'El drop se nota en pantalla, y el break también.'},
+ {id:'3-P',t:'Golpes en el drop',k:'p',m:45,o:'Usar acentos solo donde la música los pide.',v:[],r:[D('pista_practica_128bpm.mp3','Pista de práctica (128 BPM)','Drops en 1:00 y 2:45.')],h:[
+  'Configura: BPM 128, Beat Snap a 1 compás, la figura reaccionando a los graves (3.2) y Z, X, C como acentos (3.3).',
+  'De 0:00 a 0:30, cero acentos.',
+  'De 0:45 a 1:00 (final de la subida), mantén Z (Strobe) solo durante el último compás.',
+  'En 1:00 (drop), lanza tu columna más fuerte y pulsa X (Invert) en el primer tiempo.',
+  'Durante el drop, un golpe de C cada 4 compases, siempre en el 1.',
+  'En 2:00 (break), quita todo y deja una sola capa.',
+  'En 2:45 (segundo drop), repite con más intensidad.',
+  'Graba la salida con Cmd + Mayús + 5.'],
+  c:['Ningún acento fuera de su sitio.','La pantalla respira en el break.','Al ver la grabación sin sonido se adivina dónde está el drop.']},
+ {id:'3-R',t:'Visualiza tu tema favorito',k:'r',m:60,o:'Aplicar todo lo de ritmo a música que te importa.',v:[],r:[W('https://obsproject.com/es/download','OBS Studio','Gratis. Graba la ventana de salida y el sonido del Mac a la vez.')],h:[
+  'Elige una canción que te encante, de cualquier estilo.',
+  'Escúchala con papel y bolígrafo: apunta en qué minuto empieza cada parte.',
+  'Diseña un look para cada parte con lo aprendido: columnas, BPM, audio reactivo y acentos.',
+  'Instala OBS. En Fuentes pulsa + → Captura de pantalla de macOS → tipo ventana → la ventana de salida de Resolume. Pulsa + otra vez → Captura de audio de macOS → audio del escritorio.',
+  'Tócala entera y pulsa Iniciar grabación en OBS.'],
+  c:['Cada parte de la canción tiene su look.','Los cambios caen en el ritmo.'],
+  d:'Un tema completo de 4-5 minutos sincronizado y grabado con audio.'}]},
 {n:'Tu primer set',w:'Semanas 7-8',L:[
- {id:'4-1',t:'Montar un show file',m:90,v:[Y('juRvX4XtOkk','Resolume Showfile Guide',SB),Y('U_BLe9CHR4Y','Customize Your Layout',SB),T('2/12/70','5.1 Preparing a Composition'),T('2/12/71','5.2 Organizing Content'),T('2/12/72','5.3 Show Specific Preparation'),T('2/12/73','5.4 Keeping Overview')],h:['Crea set_01 en 04_composiciones con las columnas ordenadas por energía: tranquilas a la izquierda, intensas a la derecha.','Capas con papel fijo y una capa extra arriba para logos o texto.','Una columna vacía al principio para negro total y otra con un clip largo de seguridad.','Pon nombres y colores a columnas y capas.'],c:'Sabes sin pensar dónde está lo tranquilo, lo intenso y el negro.'},
- {id:'4-2',t:'El teclado como controlador',m:60,v:[T('2/13/74','6.1 Keyboard Shortcuts'),Y('Rp3lpvmCnpk','Cap. 8: Shortcuts MIDI y teclado',OK),Y('nO6EjKq8GZI','Resolume Controller Mapping',SB),Y('ocMi4iv_ZSA','Improve Efficiency with Hotkeys',SB)],h:['Teclas 1-8 → columnas 1-8.','Q, W, E, R → efectos de la composición on/off.','A, S, D, F → vaciar cada capa.','Barra espaciadora → columna de negro. Pega un papel con el mapa sobre el teclado.'],c:'Tocas un tema entero sin tocar el ratón.'},
- {id:'4-3',t:'El set de 30 minutos',m:120,v:[],h:['Elige una sesión de DJ de al menos 30 minutos que no conozcas mucho.','Planifica el arco: intro oscura, subida, pico, respiro, segundo pico, cierre (ver la guía de abajo).','Tócala entera sin parar, grabando con audio.','Revísala a doble velocidad y apunta 3 fallos.','Repite la semana siguiente corrigiéndolos. Hazlo 3 veces.'],c:'La tercera grabación se la enseñarías sin vergüenza a un amigo DJ.',d:'El mejor de tus tres sets de 30 minutos.'}]},
+ {id:'4-1',t:'Montar un show file',m:90,o:'Preparar una composición ordenada para tocar sin pensar.',g:['showfile'],v:[Y('juRvX4XtOkk','Resolume Showfile Guide',SB),Y('U_BLe9CHR4Y','Customize Your Layout',SB),T('2/12/70','5.1 Preparing a Composition'),T('2/12/71','5.2 Organizing Content'),T('2/12/72','5.3 Show Specific Preparation'),T('2/12/73','5.4 Keeping Overview')],h:[
+  'Crea set_01 en 04_composiciones.',
+  'Ordena las columnas por energía: tranquilas a la izquierda, intensas a la derecha.',
+  'Da a cada capa un papel fijo (fondo, movimiento, figura, acentos) y añade una capa extra arriba para logos o texto.',
+  'Deja la primera columna vacía: lanzarla pone la pantalla en negro.',
+  'En la última columna pon un clip largo y tranquilo de seguridad.',
+  'Pon nombre a columnas y capas (doble clic o clic derecho → Rename).'],
+  c:'Sabes sin pensar dónde está lo tranquilo, lo intenso y el negro.'},
+ {id:'4-2',t:'El teclado como controlador',m:60,o:'Tocar un tema entero sin el ratón.',v:[T('2/13/74','6.1 Keyboard Shortcuts'),Y('Rp3lpvmCnpk','Cap. 8: Shortcuts MIDI y teclado',OK),Y('nO6EjKq8GZI','Resolume Controller Mapping',SB),Y('ocMi4iv_ZSA','Improve Efficiency with Hotkeys',SB)],r:[D('mapa_teclado.png','Mapa de teclado','Imprímelo o déjalo abierto en el móvil mientras practicas.')],h:[
+  'Shortcuts → Edit Keyboard (Cmd + Mayús + K).',
+  'Haz clic en la cabecera de la columna 1 y pulsa 1. Repite con las columnas 2 a 8.',
+  'Haz clic en el botón B de los 4 efectos de la composición y asígnales Q, W, E y R.',
+  'Haz clic en la X de cada capa y asígnales A, S, D y F.',
+  'Haz clic en la cabecera de la columna de negro y pulsa la barra espaciadora.',
+  'Pulsa Escape para salir. Prueba cada tecla.'],
+  c:'Tocas la pista de práctica entera sin tocar el ratón.'},
+ {id:'4-3',t:'El set de 30 minutos',m:120,o:'Tocar media hora seguida, grabarla y mejorarla.',v:[],r:[W('https://obsproject.com/es/download','OBS Studio','Gratis. Graba la ventana de salida y el sonido del Mac a la vez.'),W('https://www.youtube.com/results?search_query=H%C3%96R+Berlin+set','Sesiones de HÖR Berlin en YouTube','Sesiones de DJ de 1 hora casi cada día para practicar.')],h:[
+  'Instala OBS. En Fuentes pulsa + → Captura de pantalla de macOS → tipo ventana → elige la ventana de salida de Resolume.',
+  'Pulsa + otra vez → Captura de audio de macOS → audio del escritorio.',
+  'Elige una sesión de DJ de al menos 30 minutos que no conozcas (por ejemplo, de HÖR).',
+  'Planifica el arco en papel: intro oscura, subida, pico, respiro, segundo pico y cierre (ver «El proceso creativo de un set» en la guía de abajo).',
+  'Pulsa Iniciar grabación en OBS y toca los 30 minutos sin parar, pase lo que pase.',
+  'Mira la grabación a doble velocidad y apunta 3 fallos.',
+  'Repite la semana siguiente corrigiéndolos. Hazlo 3 veces en total.'],
+  c:'La tercera grabación se la enseñarías sin vergüenza a un amigo DJ.'},
+ {id:'4-P',t:'Simulacro con reglas',k:'p',m:60,o:'Practicar con limitaciones para no depender de los mismos trucos.',v:[],h:[
+  'Toca 15 minutos con estas reglas: solo 3 capas, solo 5 efectos y ningún clip más de 1 minuto seguido.',
+  'Toca otros 15 minutos usando solo fuentes y efectos de Resolume, sin ningún vídeo.',
+  'Graba los dos con OBS.',
+  'Al verlos, apunta qué truco nuevo has descubierto en cada uno.'],
+  c:['Has respetado las reglas.','Has apuntado al menos un truco nuevo por ronda.']},
+ {id:'4-R',t:'Sesión a ciegas',k:'r',m:60,o:'Reaccionar a música que no conoces.',v:[],h:[
+  'Busca en YouTube una sesión de un DJ que no hayas escuchado nunca, de un estilo que no sueles oír.',
+  'No la escuches antes.',
+  'Toca 30 minutos reaccionando en directo.',
+  'Graba y revisa: ¿anticipaste los cambios o llegaste tarde?'],
+  c:['No dejaste la pantalla parada en ningún momento.'],
+  d:'El mejor de tus tres sets de 30 minutos.'}]},
 {n:'Loops 2D',w:'Semanas 9-11',L:[
- {id:'5-1',t:'Cómo se hace un loop perfecto',m:90,v:[Y('DDCUmoV_Xzs','How To Loop in After Effects','Review Radar'),Y('JAfQTEGPugo','Conceptos de loop visual en motion design','SonduckFilm')],h:['After Effects: composición 1920×1080, 25 fps, 8 s (4 compases a 120 BPM), fondo negro.','Un círculo que crece y se encoge: keyframes en 0 s y 4 s y expresión loopOut() en la escala.','Fondo con Fractal Noise y Cycle Evolution activado con ciclo de 8 s.','Exporta en DXV3, o en ProRes 422 y conviértelo con Alley. Pruébalo en bucle en Resolume.'],c:'No se ve el salto al volver a empezar.'},
- {id:'5-2',t:'Formas y contornos animados',m:90,v:[Y('8nu5f1KcxGg','Cómo hacer bordes animados de After Effects a Resolume','VJ Nation · español'),Y('SzG4ouWXtqM','Tutorial de contornos para Resolume','Zunayed Sabbir Ahmed')],h:['4 loops de 8 s: rayas que fluyen, círculos concéntricos, un contorno que se dibuja y una rejilla que late.','Usa una sola paleta de tu moodboard.'],c:'Superpuestos en Resolume con Add, los 4 combinan.'},
- {id:'5-3',t:'Ilustración animada, estilo Klarik',m:120,v:[],h:['Dibuja en Photoshop un animal o símbolo en colores planos, separado en capas (cuerpo, alas, cabeza).','Impórtalo en After Effects como composición con capas.','Anima 3-4 movimientos simples en bucle: alas, giro de cabeza, un brillo por el contorno.','Exporta con alfa (sin fondo).','En Resolume ponle Mirror y Tile.'],c:'Parece hecho para un escenario, no para una presentación.'},
- {id:'5-4',t:'Tu primer pack',m:60,v:[],h:['Junta al menos 8 loops en 02_loops_propios/pack_01 y conviértelos a DXV.','Crea un deck nuevo en set_01 solo con tu material.'],c:'Puedes tocar 10 minutos con lo tuyo.',d:'Pack de 8 loops y un set de 10 minutos con al menos la mitad de contenido propio.'}]},
+ {id:'5-1',t:'Cómo se hace un loop perfecto',m:90,o:'Crear en After Effects un loop que empalme sin saltos.',g:['keyframe','render'],v:[Y('DDCUmoV_Xzs','How To Loop in After Effects','Review Radar · inglés'),Y('JAfQTEGPugo','Conceptos de loop visual en motion design','SonduckFilm · inglés')],h:[
+  'En After Effects: Composición → Nueva composición. 1920 × 1080, 25 fps, duración 8 segundos (4 compases a 120 BPM), color de fondo negro.',
+  'Capa → Nuevo → Capa de forma. Dibuja un círculo con la herramienta Elipse.',
+  'Despliega la capa → Transformar → Escala. Pon un keyframe en 0 s al 50 % y otro en 4 s al 100 %.',
+  'Opción (⌥) + clic en el cronómetro de Escala y escribe loopOut("pingpong"): el círculo crece y encoge sin fin.',
+  'Capa → Nuevo → Sólido. Aplica Efecto → Ruido y granulado → Ruido fractal. En Opciones de evolución activa Ciclo de evolución y pon Ciclo en 1.',
+  'Anima Evolución de 0 a 1 vuelta en los 8 segundos.',
+  'Composición → Añadir a la cola de procesamiento. En Módulo de salida elige QuickTime con Apple ProRes 422 y pulsa Procesar.','Arrastra el archivo a Alley y conviértelo a DXV3.',
+  'Guárdalo en 02_loops_propios y pruébalo en bucle en Resolume.'],
+  f:['Se nota un salto al volver a empezar: el último fotograma no debe ser igual al primero; acaba los keyframes un fotograma antes.'],
+  c:'En Resolume no se ve el salto al volver a empezar.'},
+ {id:'5-2',t:'Formas y contornos animados',m:90,o:'Hacer los loops geométricos básicos de cualquier VJ.',v:[Y('8nu5f1KcxGg','Bordes animados de After Effects a Resolume','VJ Nation · español'),Y('SzG4ouWXtqM','Tutorial de contornos para Resolume','Zunayed Sabbir Ahmed · inglés')],h:[
+  'Sigue el vídeo en español a la vez, con After Effects abierto.',
+  'Haz 4 loops de 8 s con tu paleta: rayas que fluyen, círculos concéntricos, un contorno que se dibuja (efecto Recortar trazados) y una rejilla que late.',
+  'Renderiza los 4 y ponlos en Resolume.'],
+  c:'Superpuestos en Resolume con Add, los 4 combinan.'},
+ {id:'5-3',t:'Ilustración animada, estilo Klarik',m:120,o:'Animar una ilustración plana para pantallas LED.',g:['alfa'],v:[],h:[
+  'Dibuja en Photoshop un animal o un símbolo con colores planos. Cada parte en su capa: cuerpo, alas, cabeza.',
+  'En After Effects: Archivo → Importar → el PSD, como «Composición: conservar tamaños de capa».',
+  'Mueve el punto de anclaje de cada parte a su articulación con la herramienta Desplazar detrás (Y).',
+  'Anima 3-4 movimientos simples en bucle: alas, giro de cabeza, un brillo por el contorno. Usa loopOut("pingpong").',
+  'Renderiza con alfa: QuickTime, Apple ProRes 4444 y Canales RGB + Alfa. Luego conviértelo en Alley a DXV3 High Quality, que conserva la transparencia.',
+  'En Resolume ponle Mirror y Tile.'],
+  c:'Parece hecho para un escenario, no para una presentación.'},
+ {id:'5-4',t:'Tu primer pack',m:60,o:'Reunir tu material en un pack listo para tocar.',v:[],h:[
+  'Crea 02_loops_propios/pack_01 y mete al menos 8 loops tuyos.',
+  'Pasa a DXV con Alley los que no lo estén.',
+  'En set_01, crea un deck nuevo (Deck → New) solo con tu material.'],
+  c:'Puedes tocar 10 minutos con lo tuyo.'},
+ {id:'5-P',t:'Animar un logo en 4 versiones',k:'p',m:90,o:'Hacer el encargo más típico de un VJ: el logo del artista.',v:[],r:[D('logo_nocturna_alfa.png','Logo de práctica «NOCTURNA» (PNG con transparencia)','Un logo inventado para practicar. Guárdalo en 03_proyectos.')],h:[
+  'Importa el logo en After Effects en una composición de 1920 × 1080 y 8 s.',
+  'Versión «entrada»: el logo aparece de la nada en 2 s y se queda quieto.',
+  'Versión «loop»: respira suavemente (escala del 98 % al 102 % con pingpong).',
+  'Versión «golpe»: flash blanco de 2 fotogramas y vuelta a normal.',
+  'Versión «salida»: se deshace en 2 s.',
+  'Renderiza las 4 con alfa y ponlas en la capa de logos de set_01, asignadas a teclas.'],
+  c:['Las 4 versiones existen y tienen transparencia.','Se pueden lanzar encima de cualquier fondo.']},
+ {id:'5-R',t:'Pack con nombre',k:'r',m:180,o:'Crear un mundo visual propio.',v:[],h:[
+  'Inventa un nombre para un pack y escribe en una frase de qué va.',
+  'Elige 3 colores y una forma que se repita.',
+  'Haz 8 loops de ese mundo.',
+  'Haz una portada (una captura de tu mejor loop con el nombre).'],
+  c:['Los 8 loops parecen de la misma familia.'],
+  d:'Pack de 8 loops y un set de 10 minutos con al menos la mitad de contenido propio.'}]},
 {n:'Loops 3D',w:'Semanas 12-14',L:[
- {id:'6-1',t:'Lo básico de Blender',m:270,v:[L('https://www.blenderguru.com/tutorials/blender-donut-v5-tutorial','Curso del donut, Blender 5.0 (hasta la parte de animación)','Blender Guru')],h:['Haz el donut a la vez que el vídeo, no lo veas sin hacerlo.','Para al llegar a la parte de animación.'],c:'Sabes moverte, crear un objeto, darle un material que brille y renderizar.'},
- {id:'6-2',t:'Tu primer loop VJ en Blender',m:60,v:[Y('ox1ORrWSYUg','Recreate This Simple Stylish VJ Loop In Eevee','Neb Motion'),Y('WR_J4Aej8Ew','Easy Infinite Wavey Abstract VJ Loop','Neb Motion')],h:['Sigue el primer vídeo a la vez (los menús de Blender han cambiado un poco; la técnica es la misma).','Luego el segundo.','Renderiza en Eevee una secuencia PNG de 8 s y conviértela a DXV con Alley.'],c:'El loop empalma en Resolume.'},
- {id:'6-3',t:'Un pack 3D completo',m:90,v:[Y('En09ciG1zkQ','How to Create a VJ Loop/Pack in Eevee','Doctor Reese'),Y('2Us2-vIvT7Y','Túnel VJ en bucle','multimicah'),Y('hnLsktA4gmY','Loop estilo años 80','Ducky 3D')],h:['Sigue el de Doctor Reese entero (34 min, para principiantes).','Haz al menos uno de los otros dos.'],c:'Tienes 3 loops 3D distintos.'},
- {id:'6-4',t:'Física: monedas que caen',m:90,v:[],h:['Un plano de suelo y una moneda (cilindro aplanado, amarillo).','Duplícala unas 200 veces encima, desordenadas.','Suelo: Physics → Rigid Body (Passive). Monedas: Rigid Body (Active).','Play: caen y se amontonan.','Cámara cenital, fondo negro, render de 8 s.'],c:'En Resolume, con BPM Sync, la caída encaja con un compás.'},
- {id:'6-5',t:'Un personaje que baila',m:90,v:[L('https://www.mixamo.com','Mixamo: personajes y bailes gratis','Adobe')],h:['Elige personaje y baile en Mixamo y descárgalo en FBX.','En Blender: File → Import → FBX.','Material de emisión de un color, fondo negro, cámara que gira despacio.','Renderiza un ciclo del baile.'],c:'Con Mirror y un fondo de fuego en Resolume, recuerda a la figura que baila de Klarik.',d:'3 loops 3D (abstracto, física y personaje) añadidos a tu pack.'}]},
+ {id:'6-1',t:'Lo básico de Blender',m:270,o:'Moverte por Blender, crear objetos, darles material y renderizar.',v:[L('https://www.blenderguru.com/tutorials/blender-donut-v5-tutorial','Curso del donut, Blender 5.0','Blender Guru · inglés','Hasta la parte de animación.')],r:[W('https://www.blender.org/download/','Blender','Gratis. Descarga la versión para Mac con Apple Silicon.')],h:[
+  'Descarga e instala Blender.',
+  'Haz el donut a la vez que el vídeo, no lo mires sin hacerlo.',
+  'Para al llegar a la parte de animación.'],
+  c:'Sabes moverte, crear un objeto, darle un material que brille y renderizar.'},
+ {id:'6-2',t:'Tu primer loop VJ en Blender',m:60,o:'Hacer un loop 3D sencillo en Eevee.',v:[Y('ox1ORrWSYUg','Recreate This Simple Stylish VJ Loop In Eevee','Neb Motion · inglés','Está hecho con Blender 2.82: algunos menús han cambiado de sitio, pero la técnica es la misma.'),Y('WR_J4Aej8Ew','Easy Infinite Wavey Abstract VJ Loop','Neb Motion · inglés')],h:[
+  'Sigue el primer vídeo a la vez.',
+  'Luego el segundo.',
+  'En Output Properties: Resolution 1920 × 1080, Frame Rate 25, Frame Start 1 y End 200 (8 s), File Format PNG; elige la carpeta en Output.',
+  'Render → Render Animation. Se guarda una imagen por fotograma.',
+  'Arrastra la carpeta de PNG a Alley y conviértela a DXV.'],
+  c:'El loop empalma en Resolume.'},
+ {id:'6-3',t:'Un pack 3D completo',m:90,o:'Hacer tres loops 3D distintos.',v:[Y('En09ciG1zkQ','How to Create a VJ Loop/Pack in Eevee','Doctor Reese · inglés','34 minutos, pensado para principiantes.'),Y('2Us2-vIvT7Y','Túnel VJ en bucle','multimicah · inglés'),Y('hnLsktA4gmY','Loop estilo años 80','Ducky 3D · inglés')],h:[
+  'Sigue el de Doctor Reese entero.',
+  'Haz al menos uno de los otros dos.'],
+  c:'Tienes 3 loops 3D distintos.'},
+ {id:'6-4',t:'Física: monedas que caen',m:90,o:'Usar la simulación de física, como en los loops de Klarik.',v:[],h:[
+  'Blender viene en inglés y aquí se citan sus menús así. Add → Mesh → Plane y escálalo (S) para que sea el suelo.',
+  'Add → Mesh → Cylinder. Escálalo en Z (S, Z, 0.05) para que sea una moneda. Dale un material amarillo metálico.',
+  'Con la moneda seleccionada: Object → Rigid Body → Add Active.',
+  'Con el suelo seleccionado: Object → Rigid Body → Add Passive.',
+  'Duplica la moneda (Mayús + D) unas 200 veces encima del suelo, desordenadas y giradas. Truco: duplica 10, selecciónalas todas y duplica el grupo.',
+  'Pulsa la barra espaciadora: caen y se amontonan.',
+  'Cámara cenital, fondo negro, render de 8 s.'],
+  c:'En Resolume, con BPM Sync, la caída encaja con un compás.'},
+ {id:'6-5',t:'Un personaje que baila',m:90,o:'Usar un personaje animado gratis.',v:[],r:[W('https://www.mixamo.com','Mixamo','Gratis con cuenta de Adobe. Personajes y bailes listos.')],h:[
+  'En Mixamo, elige un personaje (pestaña Characters) y un baile (pestaña Animations).',
+  'Pulsa Download → Format: FBX Binary, Skin: With Skin.',
+  'En Blender: File → Import → FBX.',
+  'Dale un material de emisión de un solo color. Fondo negro.',
+  'Anima la cámara para que gire despacio alrededor.',
+  'Renderiza un ciclo del baile.'],
+  c:'Con Mirror y un fondo de fuego en Resolume, recuerda a la figura que baila de Klarik.'},
+ {id:'6-P',t:'Recrea este loop',k:'p',m:90,o:'Hacer tú solo un loop a partir de una descripción, sin tutorial.',v:[],h:[
+  'Objetivo: un anillo de 24 cubos que gira, con luz rosa, 8 segundos.',
+  'Add → Mesh → Cube y escálalo a 0.2 (S, 0.2). Muévelo 3 unidades en X (G, X, 3).',
+  'Con el cursor 3D en el centro (Mayús + C), Object → Set Origin → Origin to 3D Cursor: así el cubo girará alrededor del centro.',
+  'Add → Empty → Plain Axes, en el centro.',
+  'Selecciona el cubo → Modifiers → Add Modifier → Generate → Array. Desactiva Relative Offset, activa Object Offset, elige el Empty y pon Count 24.',
+  'Gira el Empty 15° en Z (R, Z, 15): los cubos forman un círculo, porque 360 / 24 = 15.',
+  'En el fotograma 1, pon un keyframe de rotación Z del cubo a 0° (I con el ratón sobre el campo). En el 201, otro a 15°. Como 15° es la distancia entre cubos, el loop empalma perfecto.',
+  'Clic derecho en la línea de tiempo → Interpolation Mode → Linear, para que gire a velocidad constante.',
+  'Material de emisión rosa (Emission Strength 5). Para el halo de luz: en el Compositor, nodo Glare de tipo Bloom. Renderiza los fotogramas 1-200.'],
+  c:['Hay 24 cubos en círculo.','El loop empalma sin salto.','La luz rosa brilla.']},
+ {id:'6-R',t:'Tu objeto en 3D',k:'r',m:120,o:'Hacer un loop 3D de algo que te represente.',v:[],h:[
+  'Elige un objeto con significado para ti.',
+  'Modélalo de forma simple.',
+  'Hazlo girar, caer o repetirse en un loop de 8 s.',
+  'Pásale tu paleta.'],
+  c:['Funciona como loop en Resolume.'],
+  d:'3 loops 3D (abstracto, física y personaje) añadidos a tu pack.'}]},
 {n:'Generativo',w:'Semanas 15-16',L:[
- {id:'7-1',t:'Instalar TouchDesigner y entender los nodos',m:90,v:[Y('F-Gma6_Xj8E','02 Download and Updates',EL),Y('xtp1CLzWRUk','03 The Interface',EL),Y('oIFFuoeZMIE','04 Operator Families',EL),Y('OJl6n9an8hA','05 Operators',EL)],h:['Cuenta gratis en derivative.ca y versión Non-Commercial (máx. 1280×1280).','Crea un Noise TOP, conéctalo a un Level TOP y a un Out.','¿Prefieres español? Curso de Tolch: youtube.com/playlist?list=PLlH0Iz7-1XxgSK89IN84wSARGPPXe0UZW'],c:'Distingues TOPs (imagen), CHOPs (números y audio) y SOPs (3D).'},
- {id:'7-2',t:'Imagen y movimiento',m:120,v:[Y('gVAPBqdUcgs','08.01 TOPs Part 1',EL),Y('DzD2ilLO-9Q','08.02 TOPs Part 2',EL),Y('OO_RUQ68q7A','09.01 CHOPs Part 1',EL),Y('egVTldRC72s','09.02 CHOPs Part 2',EL)],h:['Un patrón de Noise con Feedback (estelas).','Que su velocidad la controle un LFO CHOP.'],c:'Tienes una imagen que se mueve sola sin ningún vídeo.'},
- {id:'7-3',t:'3D, audio e instancing',m:120,v:[Y('JfBNyy47YU8','10 SOPs',EL),Y('tnQ4ofr4sIE','11 MATs',EL),Y('_W_qOMhEnfI','15 Audio Overview',EL),Y('rYet0SwTYa0','16 Instancing',EL)],h:['Una rejilla de 100 cubos con instancing.','Su altura sigue los graves de la música que entra por BlackHole (Audio Device In CHOP).'],c:'Los cubos saltan con el bombo.'},
- {id:'7-4',t:'Llevarlo a Resolume y tu patrón retro',m:120,v:[Y('Hvgznjzz60o','17 Starting A Project',EL),Y('Eee-faY2iEg','Cap. 9: Spout, MadMapper, TouchDesigner, OBS',OK),L('https://hydra.ojack.xyz/docs/docs/learning/getting-started/','Hydra: visuales programadas en el navegador','alternativa rápida')],h:['En TouchDesigner, al final de la red, pon un Syphon Spout Out TOP (en Mac es Syphon).','En Resolume aparece como fuente Syphon en Sources: arrástrala a una celda.','Retoma tu patrón retro mid-century y haz que se deforme con los graves.'],c:'Lanzas tu escena de TouchDesigner desde Resolume y le pones efectos.',d:'2 escenas generativas que lanzas desde Resolume y reaccionan al audio.'}]},
+ {id:'7-1',t:'Instalar TouchDesigner y entender los nodos',m:90,o:'Instalar TouchDesigner y entender cómo se conectan las piezas.',g:['nodo','generativo'],v:[Y('F-Gma6_Xj8E','02 Download and Updates',EL),Y('xtp1CLzWRUk','03 The Interface',EL),Y('oIFFuoeZMIE','04 Operator Families',EL),Y('OJl6n9an8hA','05 Operators',EL)],r:[W('https://derivative.ca/download','TouchDesigner','Crea una cuenta gratis y usa la licencia Non-Commercial (máximo 1280 × 1280).'),W('https://www.youtube.com/playlist?list=PLlH0Iz7-1XxgSK89IN84wSARGPPXe0UZW','Curso de TouchDesigner en español (Tolch)','Si prefieres español.')],h:[
+  'Descarga e instala TouchDesigner y entra con tu cuenta.',
+  'Haz doble clic en el fondo: se abre el menú de operadores. Elige TOP → Noise.',
+  'Crea un Level TOP y conecta la salida de Noise a su entrada arrastrando desde el borde derecho.',
+  'Crea un Null TOP al final. Pulsa el botón azul de vista previa para verlo de fondo.'],
+  c:'Distingues TOPs (imagen), CHOPs (números y audio) y SOPs (3D).'},
+ {id:'7-2',t:'Imagen y movimiento',m:120,o:'Crear imagen que se mueve sola.',v:[Y('gVAPBqdUcgs','08.01 TOPs Part 1',EL),Y('DzD2ilLO-9Q','08.02 TOPs Part 2',EL),Y('OO_RUQ68q7A','09.01 CHOPs Part 1',EL),Y('egVTldRC72s','09.02 CHOPs Part 2',EL)],h:[
+  'Sigue los 4 vídeos con TouchDesigner abierto.',
+  'Crea un patrón de Noise con Feedback (estelas).',
+  'Crea un LFO CHOP y arrástralo sobre un parámetro del Noise → CHOP Reference: ahora lo mueve el LFO.'],
+  c:'Tienes una imagen que se mueve sola sin ningún vídeo.'},
+ {id:'7-3',t:'3D, audio e instancing',m:120,o:'Hacer que muchos objetos reaccionen a la música.',v:[Y('JfBNyy47YU8','10 SOPs',EL),Y('tnQ4ofr4sIE','11 MATs',EL),Y('_W_qOMhEnfI','15 Audio Overview',EL),Y('rYet0SwTYa0','16 Instancing',EL)],h:[
+  'Sigue los 4 vídeos.',
+  'Crea una rejilla de 100 cubos con instancing.',
+  'Añade un Audio Device In CHOP y elige BlackHole 2ch.',
+  'Haz que la altura de los cubos siga los graves.'],
+  c:'Los cubos saltan con el bombo.'},
+ {id:'7-4',t:'Llevarlo a Resolume',m:120,o:'Lanzar tu escena de TouchDesigner desde Resolume.',g:['syphon'],v:[Y('Hvgznjzz60o','17 Starting A Project',EL),Y('Eee-faY2iEg','Cap. 9: Spout, MadMapper, TouchDesigner, OBS',OK)],h:[
+  'Al final de tu red de TouchDesigner, añade un Syphon Spout Out TOP.',
+  'En Resolume, pestaña Sources: aparece una fuente Syphon con el nombre de TouchDesigner. Arrástrala a una celda.',
+  'Lánzala y ponle efectos como a cualquier clip.',
+  'Retoma tu patrón retro mid-century y haz que se deforme con los graves.'],
+  c:'Lanzas tu escena de TouchDesigner desde Resolume y le pones efectos.'},
+ {id:'7-P',t:'Visualizer de la pista',k:'p',m:90,o:'Construir paso a paso un círculo que late con la música.',v:[],r:[D('pista_practica_128bpm.mp3','Pista de práctica (128 BPM)','Fuente de audio de esta práctica.')],h:[
+  'Crea un Audio File In CHOP y en su parámetro File elige la pista de práctica. Activa Play.',
+  'Añade un Audio Device Out CHOP para oírla.',
+  'Conecta el Audio File In a un Analyze CHOP con Function: RMS Power.',
+  'Conecta el Analyze a un Math CHOP. En Range, pasa de 0-0,3 a 0,1-0,5.',
+  'Crea un Circle TOP. Arrastra el Math CHOP sobre su parámetro Radius → CHOP Reference.',
+  'Añade un Feedback TOP con Level para dejar estela.',
+  'Envíalo a Resolume con Syphon Spout Out.'],
+  c:['El círculo crece con el bombo.','En el break se queda pequeño.','Se ve en Resolume.']},
+ {id:'7-R',t:'Hydra en 20 minutos',k:'r',m:30,o:'Programar visuales en el navegador sin instalar nada.',v:[],r:[W('https://hydra.ojack.xyz/','Hydra','Funciona en el navegador. Pulsa el botón de ejemplo aleatorio para ver otros.'),W('https://hydra.ojack.xyz/docs/docs/learning/getting-started/','Guía de inicio de Hydra','')],h:[
+  'Abre Hydra y lee la guía de inicio.',
+  'Pon un temporizador de 20 minutos.',
+  'Parte de un ejemplo y cámbialo hasta que no se parezca al original.',
+  'Graba la pantalla.'],
+  c:['Has acabado en 20 minutos con algo tuyo.'],
+  d:'2 escenas generativas que lanzas desde Resolume y reaccionan al audio.'}]},
 {n:'LED y mapping',w:'Semanas 17-18',L:[
- {id:'8-1',t:'Qué es el Advanced Output',m:90,v:[Y('lLMFaKgmk88','Cap. 7: Advanced Output',OK),Y('7mG09tEjqMk','Advanced Output en Resolume desde cero','español'),T('2/14/79','7.1 Input Mapping')],h:['Abre Output → Advanced.','Crea 3 slices (izquierda, centro, derecha) y colócalos en la salida en otro orden.'],c:'Entiendes que la composición es un lienzo que se corta en trozos para cada pantalla.'},
- {id:'8-2',t:'Mapear un escenario LED',m:120,v:[Y('_GMVDozQM2k','Resolume Advanced Output | LED Screen Mapping',SB),T('2/14/81','7.3 LED Stage Mapping')],h:['Dibuja en Photoshop un pixel map inventado de 1920×1080: pantalla central, dos pilares y dos arcos, cada uno de un color.','Ponlo como clip y crea un slice por pantalla.','Usa máscaras para los arcos.','Lanza tus loops y mira cómo se reparten.'],c:'Un mismo loop recorre las 5 pantallas como si fueran una.'},
- {id:'8-3',t:'Ajustar en directo y contenido a medida',m:90,v:[Y('CTlTN_V7yoI','Resolume Slice Transform',SB),Y('JxZ5PTWDOcY','Level Up in Advanced Output',SB)],h:['Haz 3 loops pensados para tu escenario (por ejemplo, algo que sube por los pilares y estalla en la central).','Usa el pixel map como plantilla en After Effects.'],c:'El contenido aprovecha la forma de las pantallas.'},
- {id:'8-4',t:'Mapping sobre una foto',m:90,v:[Y('u03A0Dl3ZKA','Cap. 7.1: Mapeo con proyector',OK),T('2/14/80','7.2 Structure Mapping')],h:['Haz una foto frontal a una fachada o a un mueble con cajones.','Úsala de fondo y mapea formas sobre ventanas o cajones con slices y máscaras.'],c:'Las formas encajan en cada hueco de la foto.',d:'Vídeo de 1 minuto de tu escenario inventado con contenido tuyo.'}]},
+ {id:'8-1',t:'Qué es el Advanced Output',m:90,o:'Entender cómo se reparte la imagen entre varias pantallas.',g:['slice','pixelmap'],v:[Y('lLMFaKgmk88','Cap. 7: Advanced Output',OK),Y('7mG09tEjqMk','Advanced Output en Resolume desde cero','español'),T('2/14/79','7.1 Input Mapping')],h:[
+  'Output → Advanced Output.',
+  'Crea 3 slices: izquierda, centro y derecha.',
+  'En la pestaña de entrada (Input Selection) marca qué parte de la composición coge cada slice.',
+  'En la pestaña de salida (Output Transformation) colócalos en otro orden.'],
+  c:'Entiendes que la composición es un lienzo que se corta en trozos para cada pantalla.'},
+ {id:'8-2',t:'Mapear un escenario LED',m:120,o:'Repartir tus loops por un escenario de 5 pantallas.',g:['mapping'],v:[Y('_GMVDozQM2k','Resolume Advanced Output | LED Screen Mapping',SB),T('2/14/81','7.3 LED Stage Mapping')],r:[D('pixel_map_escenario_1920x1080.png','Pixel map de un escenario inventado','Una pantalla central, dos pilares y dos arcos, con las medidas escritas.')],h:[
+  'Descarga el pixel map y lánzalo como clip en la capa de arriba.',
+  'En Advanced Output crea un slice por pantalla con las medidas escritas en la imagen (posición x e y, ancho y alto).',
+  'En los arcos, añade una máscara con la forma del arco.',
+  'Quita el pixel map y lanza tus loops: mira cómo se reparten.'],
+  c:'Un mismo loop recorre las 5 pantallas como si fueran una.'},
+ {id:'8-3',t:'Ajustar en directo y contenido a medida',m:90,o:'Hacer contenido pensado para la forma del escenario.',v:[Y('CTlTN_V7yoI','Resolume Slice Transform',SB),Y('JxZ5PTWDOcY','Level Up in Advanced Output',SB)],h:[
+  'Usa el pixel map como fondo en After Effects (capa guía).',
+  'Haz 3 loops pensados para este escenario: algo que sube por los pilares y estalla en la central, algo que recorre los arcos y una cuenta atrás en la central.'],
+  c:'El contenido aprovecha la forma de las pantallas.'},
+ {id:'8-4',t:'Mapping sobre una foto',m:90,o:'Ajustar formas a un objeto real.',v:[Y('u03A0Dl3ZKA','Cap. 7.1: Mapeo con proyector',OK),T('2/14/80','7.2 Structure Mapping')],h:[
+  'Haz una foto frontal a una fachada o a un mueble con cajones.',
+  'Ponla de fondo en Resolume.',
+  'Con slices y máscaras, haz que cada forma encaje en una ventana o un cajón.'],
+  c:'Las formas encajan en cada hueco de la foto.'},
+ {id:'8-P',t:'Mapea la plantilla al milímetro',k:'p',m:60,o:'Comprobar que sabes mapear con medidas exactas.',v:[],r:[D('pixel_map_escenario_1920x1080.png','Pixel map del escenario','Tiene las coordenadas de cada pantalla.')],h:[
+  'Crea una composición nueva de 1920 × 1080.',
+  'Slice CENTRAL: x 560, y 0, 800 × 600.',
+  'Slices PILAR IZQ (x 0) y PILAR DER (x 1680): y 0, 240 × 1080.',
+  'Slices ARCO IZQ (x 280) y ARCO DER (x 1000): y 640, 640 × 400.',
+  'Lanza el pixel map y comprueba que cada slice coincide con su color sin bordes de otro color.',
+  'Quita el pixel map y lanza un loop de líneas horizontales: en la salida deben verse en las 5 pantallas.'],
+  c:['Cada slice coincide exactamente con su color.','Las líneas se ven en las 5 pantallas sin cortes raros.']},
+ {id:'8-R',t:'Tu habitación mapeada',k:'r',m:90,o:'Llevar el mapping a tu espacio.',v:[],h:[
+  'Haz una foto frontal de una pared de tu habitación con muebles.',
+  'Mapea al menos 4 superficies.',
+  'Prepara un minuto de contenido que juegue con esas formas.'],
+  c:['El contenido sigue la forma de los muebles.'],
+  d:'Vídeo de 1 minuto de tu escenario inventado con contenido tuyo.'}]},
 {n:'Proyecto final',w:'Semanas 19-20',L:[
- {id:'9-1',t:'Brief y concepto',m:60,v:[],h:['Elige artista (real o inventado) y formato: club de 1 hora o actuación de 20 minutos.','Apunta género, BPM, duración y pantallas (usa tu escenario del módulo 8).','Escribe el concepto en una frase, un nombre de show, 3-5 colores y un elemento que se repita todo el show.'],c:'Alguien que lea tu brief imagina el show.'},
- {id:'9-2',t:'Contenido',m:600,v:[],h:['Al menos 60 % propio, mezclando 2D, 3D y generativo.','Todo pasado por tu paleta.','Unos 20 looks principales para 1 hora; unos 10 para 20 minutos.'],c:'Lanzando clips al azar, todo parece del mismo show.'},
- {id:'9-3',t:'Show file y ensayo',m:240,v:[],h:['Decks por energía, capa de logo, negro y clip de seguridad, todo mapeado al teclado.','Tócalo entero sobre música de ese artista, grabándolo.'],c:'No hay cortes en negro ni momentos muertos.'},
- {id:'9-4',t:'Reels',m:120,v:[],h:['Un reel de 60 segundos para redes.','Otro de 2-3 minutos para mandar a quien te pueda contratar.'],c:'En los primeros 10 segundos se entiende tu estilo.',d:'El set grabado, los dos reels y la carpeta del show lista para un bolo real.'}]}
+ {id:'9-1',t:'Brief y concepto',m:60,o:'Definir un show antes de hacer nada.',v:[],h:[
+  'Elige un artista (real o inventado) y un formato: club de 1 hora o actuación de 20 minutos.',
+  'Apunta género, BPM, duración y pantallas (puedes usar tu escenario del módulo 8).',
+  'Escribe el concepto en una frase, el nombre del show, 3-5 colores y un elemento que se repita en todo el show.'],
+  c:'Alguien que lea tu brief imagina el show.'},
+ {id:'9-2',t:'Contenido',m:600,o:'Producir el material del show.',v:[],h:[
+  'Al menos 60 % propio, mezclando 2D, 3D y generativo.',
+  'Todo pasado por tu paleta.',
+  'Unos 20 looks principales para 1 hora; unos 10 para 20 minutos.'],
+  c:'Lanzando clips al azar, todo parece del mismo show.'},
+ {id:'9-3',t:'Show file y ensayo',m:240,o:'Tener el show listo y ensayado.',v:[],h:[
+  'Decks por energía, capa de logo, negro y clip de seguridad, todo mapeado al teclado.',
+  'Tócalo entero sobre música de ese artista y grábalo con OBS.'],
+  c:'No hay cortes en negro ni momentos muertos.'},
+ {id:'9-P',t:'Simulacro de bolo',k:'p',m:60,o:'Ensayar lo que pasa antes y durante un bolo real.',v:[],h:[
+  'Copia la carpeta del show a un disco externo o a otra carpeta y ábrela desde ahí: comprueba que ningún clip sale en rojo (archivo perdido).',
+  'Desconecta internet y cierra todo menos Resolume.',
+  'Conecta el Mac a la tele con un cable HDMI y saca la salida a pantalla completa (Output → Fullscreen → la tele).',
+  'Pide a alguien que te diga «ya» sin avisar: en ese momento pulsa la columna de negro y luego el clip de seguridad, como si algo fallara.',
+  'Toca 20 minutos y apunta cualquier problema.'],
+  c:['Ningún clip perdido.','La salida sale en la tele.','Recuperas un fallo en menos de 5 segundos.']},
+ {id:'9-4',t:'Reels',m:120,o:'Enseñar tu trabajo.',v:[],h:[
+  'Un reel de 60 segundos para redes.',
+  'Otro de 2-3 minutos para enviar a quien te pueda contratar.'],
+  c:'En los primeros 10 segundos se entiende tu estilo.',d:'El set grabado, los dos reels y la carpeta del show lista para un bolo real.'}]}
 ];
+
 const ALL=M.flatMap((m,i)=>m.L.map(l=>({...l,mi:i})));
 const KEY='vjcurso.v1';
 let S={done:{},steps:{},extra:{}};
@@ -231,6 +680,10 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} if(db
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const embeds=!/claude|anthropic|usercontent/.test(location.hostname)&&/^https?:$/.test(location.protocol);
 const fmt=m=>m>=60?(Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'')):m+' min';
+const KN={p:'Práctica guiada',r:'Reto creativo'};
+const tag=l=>l.k?'<span class="tag '+l.k+'">'+KN[l.k]+'</span>':'';
+const num=l=>l.id.replace('-','.');
+const dlico='<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="27" fill="#2f2142" stroke="#59d68c" stroke-width="2"/><path d="M28 16v18M20 27l8 8 8-8M18 40h20" stroke="#59d68c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const nextL=()=>ALL.find(l=>!S.done[l.id])||null;
 const play='<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="27" fill="#ff5233"/><path d="M23 18l16 10-16 10z" fill="#fff"/></svg>';
 const link='<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="27" fill="#2f2142" stroke="#b9a7ff" stroke-width="2"/><path d="M22 34l12-12M25 21h10v10" stroke="#b9a7ff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
@@ -246,24 +699,30 @@ function progress(){
 }
 function home(){
   const nx=nextL();
-  document.getElementById('grid').innerHTML=M.map((m,i)=>'<div class="col"><span>'+i+'</span>'+m.L.map(l=>'<a class="cell'+(S.done[l.id]?' on':'')+(nx&&nx.id===l.id?' next':'')+'" href="#c'+l.id+'" title="'+esc(l.id.replace('-','.')+' '+l.t)+'" aria-label="Clase '+esc(l.id.replace('-','.')+' '+l.t)+'"></a>').join('')+'</div>').join('');
-  document.getElementById('nextcard').innerHTML=nx?'<div><p class="kick">Siguiente clase · Módulo '+nx.mi+' · '+esc(M[nx.mi].n)+'</p><h2>'+esc(nx.id.replace('-','.')+' '+nx.t)+'</h2><p style="color:var(--mute);margin:.4em 0 0">'+fmt(nx.m)+' · '+(nx.v.length?nx.v.length+(nx.v.length>1?' recursos':' recurso'):'práctica')+'</p></div><a class="btn" href="#c'+nx.id+'">Ir a la clase</a>':'<div><h2>Curso terminado</h2><p style="color:var(--mute)">Ahora toca buscar tu primer bolo.</p></div>';
-  document.getElementById('mods').innerHTML=M.map((m,i)=>{const d=m.L.filter(l=>S.done[l.id]).length;return '<div class="mod"><div class="meta"><span>Módulo '+i+' · '+m.w+'</span><span>'+d+'/'+m.L.length+'</span></div><h3>'+esc(m.n)+'</h3><div class="mini"><div style="width:'+Math.round(d/m.L.length*100)+'%"></div></div><ol>'+m.L.map(l=>'<li><a href="#c'+l.id+'"><i class="dot'+(S.done[l.id]?' on':'')+'"></i>'+esc(l.id.replace('-','.')+' '+l.t)+'<small>'+fmt(l.m)+'</small></a></li>').join('')+'</ol></div>'}).join('');
+  document.getElementById('grid').innerHTML=M.map((m,i)=>'<div class="col"><span>'+i+'</span>'+m.L.map(l=>'<a class="cell'+(l.k?' '+l.k:'')+(S.done[l.id]?' on':'')+(nx&&nx.id===l.id?' next':'')+'" href="#c'+l.id+'" title="'+esc(num(l)+' '+l.t+(l.k?' ('+KN[l.k]+')':''))+'" aria-label="'+esc((l.k?KN[l.k]:'Clase')+' '+num(l)+' '+l.t)+'"></a>').join('')+'</div>').join('');
+  document.getElementById('nextcard').innerHTML=nx?'<div><p class="kick">Siguiente · Módulo '+nx.mi+' · '+esc(M[nx.mi].n)+'</p><h2>'+esc(num(nx)+' '+nx.t)+'</h2><p style="color:var(--mute);margin:.4em 0 0">'+fmt(nx.m)+(nx.k?' · '+KN[nx.k]:'')+'</p></div><a class="btn" href="#c'+nx.id+'">Ir a la clase</a>':'<div><h2>Curso terminado</h2><p style="color:var(--mute)">Ahora toca buscar tu primer bolo.</p></div>';
+  document.getElementById('mods').innerHTML=M.map((m,i)=>{const d=m.L.filter(l=>S.done[l.id]).length;return '<div class="mod"><div class="meta"><span>Módulo '+i+' · '+m.w+'</span><span>'+d+'/'+m.L.length+'</span></div><h3>'+esc(m.n)+'</h3><div class="mini"><div style="width:'+Math.round(d/m.L.length*100)+'%"></div></div><ol>'+m.L.map(l=>'<li><a href="#c'+l.id+'"><i class="dot'+(S.done[l.id]?' on':'')+'"></i><span>'+esc(num(l)+' '+l.t)+tag(l)+'</span><small>'+fmt(l.m)+'</small></a></li>').join('')+'</ol></div>'}).join('');
 }
 function vid(v,k){
-  if(v.y){const yt='https://www.youtube.com/watch?v='+v.y;return '<div class="vid"><div class="thumb" id="th'+k+'">'+play+'</div><div class="t">'+esc(v.t)+'</div><div class="a">'+esc(v.a)+' · YouTube</div><div class="go">'+(embeds?'<button data-y="'+v.y+'" data-k="'+k+'">Ver aquí</button>':'')+'<a href="'+yt+'" target="_blank" rel="noopener">Abrir en YouTube</a></div></div>'}
-  return '<div class="vid ln"><div class="thumb">'+link+'</div><div class="t">'+esc(v.t)+'</div><div class="a">'+esc(v.a)+'</div><div class="go"><a href="'+v.u+'" target="_blank" rel="noopener">Abrir</a></div></div>'
+  if(v.y){const yt='https://www.youtube.com/watch?v='+v.y;return '<div class="vid"><div class="thumb" id="th'+k+'">'+play+'</div><div class="t">'+esc(v.t)+'</div><div class="a">'+esc(v.a)+' · YouTube</div>'+(v.n?'<div class="n">'+esc(v.n)+'</div>':'')+'<div class="go">'+(embeds?'<button data-y="'+v.y+'" data-k="'+k+'">Ver aquí</button>':'')+'<a href="'+yt+'" target="_blank" rel="noopener">Abrir en YouTube</a></div></div>'}
+  return '<div class="vid ln"><div class="thumb">'+link+'</div><div class="t">'+esc(v.t)+'</div><div class="a">'+esc(v.a)+'</div>'+(v.n?'<div class="n">'+esc(v.n)+'</div>':'')+'<div class="go"><a href="'+v.u+'" target="_blank" rel="noopener">Abrir</a></div></div>'
 }
 function lesson(id){
   const i=ALL.findIndex(l=>l.id===id);if(i<0)return show('inicio');
   const l=ALL[i],m=M[l.mi],prev=ALL[i-1],next=ALL[i+1];
   const side=document.getElementById('side');side.open=matchMedia('(min-width:901px)').matches;
-  side.innerHTML='<summary>Temario · '+Math.round(ALL.filter(x=>S.done[x.id]).length/ALL.length*100)+' %</summary>'+M.map((mm,j)=>'<h4>Módulo '+j+' · '+esc(mm.n)+'</h4>'+mm.L.map(x=>'<a href="#c'+x.id+'" class="'+(x.id===id?'cur':'')+'"><i class="dot'+(S.done[x.id]?' on':'')+'"></i>'+esc(x.id.replace('-','.')+' '+x.t)+'</a>').join('')).join('');
+  side.innerHTML='<summary>Temario · '+Math.round(ALL.filter(x=>S.done[x.id]).length/ALL.length*100)+' %</summary>'+M.map((mm,j)=>'<h4>Módulo '+j+' · '+esc(mm.n)+'</h4>'+mm.L.map(x=>'<a href="#c'+x.id+'" class="'+(x.id===id?'cur':'')+'"><i class="dot'+(S.done[x.id]?' on':'')+'"></i><span>'+esc(num(x)+' '+x.t)+tag(x)+'</span></a>').join('')).join('');
   const done=!!S.done[id];
-  document.getElementById('art').innerHTML='<p class="kick">Módulo '+l.mi+' · '+esc(m.n)+' · '+m.w+'</p><h1 class="ltitle">'+esc(l.id.replace('-','.')+' '+l.t)+'</h1><div class="lmeta"><span>'+fmt(l.m)+'</span><span>Clase '+(i+1)+' de '+ALL.length+'</span>'+(done?'<span style="color:var(--ok)">Completada</span>':'')+'</div>'
+  const ck=(key,txt)=>'<div class="chk"><input type="checkbox" id="s'+key.replace(':','_')+'" data-s="'+key+'"'+(S.steps[key]?' checked':'')+'><label for="s'+key.replace(':','_')+'">'+esc(txt)+'</label></div>';
+  const dl=r=>'<div class="dl">'+(r.dl?dlico:link)+'<div class="t">'+esc(r.t)+'</div>'+(r.n?'<div class="n">'+esc(r.n)+'</div>':'')+'<a class="'+(r.dl?'get':'')+'" href="'+r.u+'"'+(r.dl?' download':' target="_blank" rel="noopener"')+'>'+(r.dl?'Descargar':'Abrir web')+'</a></div>';
+  document.getElementById('art').innerHTML='<p class="kick">'+(l.k?'<span class="badge '+l.k+'">'+KN[l.k]+'</span>':'')+'Módulo '+l.mi+' · '+esc(m.n)+' · '+m.w+'</p><h1 class="ltitle">'+esc(num(l)+' '+l.t)+'</h1><div class="lmeta"><span>'+fmt(l.m)+'</span><span>Clase '+(i+1)+' de '+ALL.length+'</span>'+(done?'<span style="color:var(--ok)">Completada</span>':'')+'</div>'
+  +(l.o?'<p class="obj"><b>Objetivo:</b> '+esc(l.o)+'</p>':'')
+  +(l.g&&l.g.length?'<section class="sec"><h2>Palabras nuevas</h2><div class="gl">'+l.g.map(k=>'<div><b>'+esc(GL[k][0])+'</b><span>'+esc(GL[k][1])+'</span></div>').join('')+'</div></section>':'')
   +(l.v.length?'<section class="sec"><h2>Ver</h2><div class="vids">'+l.v.map((v,k)=>vid(v,k)).join('')+'</div></section>':'')
-  +'<section class="sec steps"><h2>Hacer</h2>'+l.h.map((s,k)=>'<div class="chk"><input type="checkbox" id="s'+id+'_'+k+'" data-s="'+id+':'+k+'"'+(S.steps[id+':'+k]?' checked':'')+'><label for="s'+id+'_'+k+'">'+esc(s)+'</label></div>').join('')+'</section>'
-  +'<section class="sec"><h2>Comprueba</h2><div class="check">'+esc(l.c)+'</div></section>'
+  +(l.r&&l.r.length?'<section class="sec"><h2>Descargas y enlaces</h2><div class="dls">'+l.r.map(dl).join('')+'</div></section>':'')
+  +'<section class="sec steps"><h2>'+(l.k?'Paso a paso':'Hacer')+'</h2>'+l.h.map((s,k)=>ck(id+':'+k,s)).join('')+'</section>'
+  +(l.f?'<section class="sec"><h2>Si algo falla</h2><div class="fails"><ul>'+l.f.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div></section>':'')
+  +'<section class="sec"><h2>Comprueba</h2><div class="check">'+(Array.isArray(l.c)?l.c.map((x,k)=>ck(id+':c'+k,x)).join(''):esc(l.c))+'</div></section>'
   +(l.d?'<section class="sec"><h2>Entregable del módulo</h2><div class="deliv">'+esc(l.d)+'</div></section>':'')
   +'<div class="nav">'+(prev?'<a class="btn ghost" href="#c'+prev.id+'">Anterior</a>':'<a class="btn ghost" href="#inicio">Inicio</a>')+'<button class="btn'+(done?' done':'')+'" id="mark">'+(done?'Completada · desmarcar':(next?'Completar y seguir':'Completar curso'))+'</button></div>';
   document.getElementById('mark').onclick=()=>{if(S.done[id]){delete S.done[id];save();lesson(id);progress()}else{S.done[id]=Date.now();save();progress();location.hash=next?'#c'+next.id:'#inicio'}};
@@ -280,6 +739,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-y]')
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)||'inicio'));
 
 const G=[
+['Glosario: todas las palabras del curso','<div class="gl">'+Object.values(GL).map(g=>'<div><b>'+esc(g[0])+'</b><span>'+esc(g[1])+'</span></div>').join('')+'</div>'],
+['Cómo practicar, según la comunidad','<ul><li><b>Practica con música que te guste.</b> En el foro de Resolume y en r/vjing se repite lo mismo: lo que te mantiene es hacer los visuales que tú querrías ver, para la música que tú escucharías.</li><li><b>Graba siempre y revisa.</b> Viendo la grabación a doble velocidad se notan los cambios a destiempo y los momentos muertos.</li><li><b>Pon limitaciones.</b> Pocas capas, pocos efectos, un solo pack: obligan a encontrar trucos nuevos.</li><li><b>Cuenta en voz alta.</b> «1, 2, 3, 4» y cambia en el 1 de cada frase. Es el mismo consejo que se da a los DJ que empiezan.</li><li><b>Un loop al día.</b> Retos como 365 To VJ (un loop diario mientras aprendes After Effects) o Genuary, que cada enero propone un tema por día para arte generativo (genuary.art). Este enero es buen momento para probarlo.</li><li><b>Los packs gratis se ven en todas partes.</b> Sirven para empezar, pero tu estilo llega cuando haces contenido propio.</li></ul>'],
+['Recursos gratis para descargar','<div class="scroll"><table class="stack"><thead><tr><th>Recurso</th><th>Qué es</th><th>Licencia</th></tr></thead><tbody>'+[['<a href="recursos/pista_practica_128bpm.mp3" download>Pista de práctica 128 BPM</a>','Hecha para este curso. Intro 0:00, subida 0:30, drop 1:00, break 2:00, subida 2:30, drop 2:45, cierre 3:45','Libre'],['<a href="recursos/tablero_ajedrez_1920x1080.png" download>Tablero de ajedrez</a>','Imagen quieta para animar','Libre'],['<a href="recursos/logo_nocturna_alfa.png" download>Logo de práctica NOCTURNA</a>','PNG con transparencia','Libre'],['<a href="recursos/pixel_map_escenario_1920x1080.png" download>Pixel map de escenario</a>','5 pantallas con sus medidas','Libre'],['<a href="recursos/mapa_teclado.png" download>Mapa de teclado</a>','Para imprimir','Libre'],['<a href="https://freevjloops.net/" target="_blank" rel="noopener">freevjloops.net</a>','Packs de visualprime en DXV','CC BY-ND 4.0'],['<a href="https://nebmotion.co.uk/vj-loops/free/" target="_blank" rel="noopener">Neb Motion</a>','4 packs y unos 60 loops sueltos','Creative Commons, uso comercial'],['<a href="https://ahbl.gumroad.com/" target="_blank" rel="noopener">All Hell Breaks Loops</a>','Packs gratis en DXV3 (precio 0)','Ver cada pack'],['<a href="https://beeple.gumroad.com/" target="_blank" rel="noopener">Beeple</a>','Loops en 1080p (precio 0) y proyectos de Cinema 4D','Creative Commons'],['<a href="https://vjgalaxy.com/products/free-sample-vj-loops-pack" target="_blank" rel="noopener">VJ Galaxy</a>','Más de 70 loops','Uso comercial'],['<a href="https://archive.org/details/prelinger" target="_blank" rel="noopener">Prelinger Archives</a>','Miles de películas antiguas para recortar y remezclar','Dominio público'],['<a href="https://www.mixamo.com" target="_blank" rel="noopener">Mixamo</a>','Personajes 3D y bailes','Gratis con cuenta de Adobe']].map(r=>'<tr><td data-l="Recurso">'+r[0]+'</td><td data-l="Qué es">'+r[1]+'</td><td data-l="Licencia">'+r[2]+'</td></tr>').join('')+'</tbody></table></div><p>Apunta autor y licencia de todo lo que descargues en 01_loops_ajenos/LICENCIAS.txt. CC BY-ND permite usar el clip pero no repartir una versión modificada del archivo.</p>'],
 ['Lo que hace Klarik y dónde se aprende','<div class="scroll"><table class="stack"><thead><tr><th>Qué hace</th><th>Dónde se ve en su cuenta</th><th>Módulo</th></tr></thead><tbody>'+[['Mezclar en directo en clubs','Sesiones en la discoteca Panorama: portátil con Resolume y un controlador de pads','1-4'],['Animar una imagen quieta','Su masterclass arranca con un tablero de ajedrez que se convierte en ondas','2'],['Ilustración plana animada','Tucanes, águilas y tigres en LED, a menudo en espejo','5'],['3D','Coche girando, bustos de mármol, monedas cayendo, figura bailando','6'],['Herramientas propias','Su plugin KRK_Gravity: formas que caen y saltan con el bombo','7'],['Escenografía de pantallas','Arcos góticos, pilares, festivales, ballet, escenarios corporativos, fachadas','8']].map(r=>'<tr><td data-l="Qué hace">'+r[0]+'</td><td data-l="Dónde">'+r[1]+'</td><td data-l="Módulo">'+r[2]+'</td></tr>').join('')+'</tbody></table></div><p>Lo que más le distingue no es mezclar, sino diseñar el contenido para la forma concreta de cada escenario. Su curso de iniciación de 5 semanas cubre lo mismo que los módulos 1-4.</p>'],
 ['Programas: qué usa la comunidad','<div class="scroll"><table class="stack"><thead><tr><th>Programa</th><th>Para qué</th><th>Coste</th></tr></thead><tbody>'+[['Resolume Arena','Mezclar en directo, efectos, ritmo, mapping','Demo completa gratis con marca de agua; licencia 799 € (Avenue 299 €)'],['After Effects','Loops 2D, animación de ilustraciones','Ya lo usas'],['Blender','3D, física, personajes, previsualizar escenarios','Gratis'],['Mixamo','Personajes 3D animados','Gratis con cuenta de Adobe'],['TouchDesigner','Visuales generativas y audio reactivas','Gratis no comercial (máx. 1280×1280)'],['Hydra','Visuales programadas en el navegador','Gratis'],['BlackHole','Audio del Mac hacia Resolume','Gratis']].map(r=>'<tr><td data-l="Programa">'+r[0]+'</td><td data-l="Para qué">'+r[1]+'</td><td data-l="Coste">'+r[2]+'</td></tr>').join('')+'</tbody></table></div>'],
 ['Los efectos que más se usan','<div class="scroll"><table class="stack"><thead><tr><th>Para qué</th><th>Efectos</th></tr></thead><tbody>'+[['Geometría y simetría','Transform, Mirror, Mirror Quad, Kaleidoscope, Tile, Fish Eye'],['Distorsión y movimiento','Wave Warp, Displace, Distortion, Infinite Zoom, Radial Blur'],['Tiempo y estelas','Feedback, Trails (combo clásico: feedback + Edge Detection + Blur)'],['Líneas y siluetas','Edge Detection, Threshold, Auto Mask'],['Color','Hue Rotate, Colorize, Invert RGB, Shift RGB, Levels'],['Pixel y textura','LoRez, Dots, Stripper'],['Acentos de ritmo','Strobe, Slide, Transform con escala rápida: solo en golpes y drops'],['Ajuste a la sala','Vignette, Brightness/Contrast, Slice Transform']].map(r=>'<tr><td data-l="Para qué">'+r[0]+'</td><td data-l="Efectos">'+r[1]+'</td></tr>').join('')+'</tbody></table></div><p>Efecto en el clip, en la capa o en la composición según su alcance; el orden importa; guarda presets; y menos es más: abusar de los efectos es la marca típica del principiante.</p>'],
@@ -288,7 +750,7 @@ const G=[
 ['Proyectos extra para practicar','__EXTRA__'],
 ['Dónde aprende la gente (gratis y de pago)','<div class="scroll"><table class="stack"><thead><tr><th>Curso</th><th>Tipo</th><th>Qué es</th></tr></thead><tbody>'+[['<a href="https://resolume.com/training/avenue-arena" target="_blank" rel="noopener">Resolume Video Training</a>','Gratis · inglés','El oficial: 7 capítulos, unas 2 h'],['<a href="https://www.youtube.com/playlist?list=PLpB4EpdHRa01-SpUO8LhIiBeUElo8bC-z" target="_blank" rel="noopener">Curso Resolume Arena desde Cero</a> (Okiz LD)','Gratis · español','13 capítulos en YouTube'],['<a href="https://www.youtube.com/@SeanBowes" target="_blank" rel="noopener">Sean Bowes</a>','Gratis · inglés','El canal más recomendado en r/resolume'],['<a href="https://www.youtube.com/playlist?list=PLFrhecWXVn5862cxJgysq9PYSjLdfNiHz" target="_blank" rel="noopener">TouchDesigner Beginner Course</a> (elekktronaut)','Gratis · inglés','22 vídeos, recomendado por Derivative'],['<a href="https://www.blenderguru.com/tutorials/blender-donut-v5-tutorial" target="_blank" rel="noopener">Donut de Blender Guru</a>','Gratis · inglés','Iniciación a Blender 5.0'],['<a href="https://www.udemy.com/course/aprende-resolume-arena-y-mapping-desde-0/" target="_blank" rel="noopener">Aprende Resolume Arena y Mapping desde 0</a>','Udemy · español','1 h 19 min; lo mismo está gratis arriba'],['<a href="https://www.udemy.com/course/introduction-to-vjing-and-concert-visual-design-resolume/" target="_blank" rel="noopener">Introduction To VJing And Concert Visual Design</a>','Udemy · inglés','Bolo, sincronía y Blender; pocas valoraciones'],['Mowgli TV en Music Hackspace','De pago · inglés','Clases en directo con la demo de Resolume'],['Visuales desde cero (Klarik)','35 USD · español','3 h por Zoom, equivale a los módulos 1-2']].map(r=>'<tr><td data-l="Curso">'+r[0]+'</td><td data-l="Tipo">'+r[1]+'</td><td data-l="Qué es">'+r[2]+'</td></tr>').join('')+'</tbody></table></div><p>No pagues nada hasta acabar el módulo 4. Si entonces echas de menos a alguien a quien preguntar, un taller en directo aporta más que otro curso grabado. Dudas: r/vjing, r/resolume, r/TouchDesigner y el foro de Resolume.</p>']
 ];
-const EX=[['mx1','Solo con lo de serie: 15 min usando solo fuentes y efectos de Resolume'],['mx2','Tres capas, cinco efectos: 15 min con esa limitación'],['mx3','Un álbum entero, con un capítulo de color por cada tercio'],['mx4','Mismo minuto de visuales sobre techno, house y algo lento'],['mx5','Ciego: una sesión de un DJ que no conoces'],['ct1','Reto de 30 días: un loop diario de 4-8 s'],['ct2','Pack con nombre: 20 loops de un mismo mundo'],['ct3','Tu propia foto en 10 versiones'],['ct4','Logo de un artista en 5 variantes (entrada, loop, golpe, salida, glitch)'],['gn1','Visualizer de un tema en TouchDesigner'],['gn2','Hydra en 20 minutos, grabado'],['es1','Escenografía para danza: 3 fondos para una coreografía de YouTube'],['es2','Evento corporativo falso: bienvenida, loop de marca y transición'],['es3','Mapping de tu habitación sobre una foto'],['pf1','Reel de 60 s y reel de 2-3 min'],['pf2','Cuenta solo de visuales: un clip a la semana']];
+const EX=[['mx1','Solo con lo de serie: 15 min usando solo fuentes y efectos de Resolume'],['mx2','Tres capas, cinco efectos: 15 min con esa limitación'],['mx3','Un álbum entero, con un capítulo de color por cada tercio'],['mx4','Mismo minuto de visuales sobre techno, house y algo lento'],['mx5','Ciego: una sesión de un DJ que no conoces'],['ct1','Reto de 30 días: un loop diario de 4-8 s'],['ct0','Genuary: en enero, un visual al día con el tema del día de genuary.art'],['ct5','Remezcla de archivo: 10 loops recortados de películas de Prelinger Archives'],['ct2','Pack con nombre: 20 loops de un mismo mundo'],['ct3','Tu propia foto en 10 versiones'],['ct4','Logo de un artista en 5 variantes (entrada, loop, golpe, salida, glitch)'],['gn1','Visualizer de un tema en TouchDesigner'],['gn2','Hydra en 20 minutos, grabado'],['es1','Escenografía para danza: 3 fondos para una coreografía de YouTube'],['es2','Evento corporativo falso: bienvenida, loop de marca y transición'],['es3','Mapping de tu habitación sobre una foto'],['pf1','Reel de 60 s y reel de 2-3 min'],['pf2','Cuenta solo de visuales: un clip a la semana']];
 document.getElementById('guide').innerHTML=G.map(g=>'<details><summary>'+g[0]+'</summary><div class="in">'+(g[1]==='__EXTRA__'?EX.map(x=>'<div class="chk"><input type="checkbox" id="x'+x[0]+'" data-x="'+x[0]+'"'+(S.extra[x[0]]?' checked':'')+'><label for="x'+x[0]+'">'+esc(x[1])+'</label></div>').join(''):g[1])+'</div></details>').join('')+'<p style="color:var(--mute);font-size:14px">Fuentes: resolume.com (training, manual, foro), derivative.ca, VV Edu de VDMX, r/vjing y r/resolume, y el análisis de las publicaciones de @klarikvj.</p>';
 
 show(location.hash.slice(1)||'inicio');
