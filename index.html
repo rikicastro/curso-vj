@@ -153,6 +153,22 @@ th{color:var(--lil);font-weight:600;font-size:14px}
 .vid.ln{display:grid;grid-template-columns:72px minmax(0,1fr);grid-template-rows:auto auto 1fr}
 .vid.ln .thumb{grid-row:1/4;aspect-ratio:auto;background:none}.vid.ln .thumb svg{width:40px;height:40px}
 @media(max-width:600px){.vids{grid-template-columns:1fr}.vid{display:grid;grid-template-columns:96px minmax(0,1fr);grid-template-rows:auto auto 1fr}.vid .thumb{grid-row:1/4;aspect-ratio:auto;min-height:100%}.vid .thumb svg{width:40px;height:40px}.vid .t{padding-top:10px}.vid .go{padding:8px 14px 12px}.vid .thumb:has(iframe){grid-column:1/3;grid-row:auto;aspect-ratio:16/9}}
+.player{margin:20px 0 4px}
+.screen{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.noemb{position:absolute;inset:0;display:grid;place-content:center;gap:14px;text-align:center;padding:20px;color:var(--mute)}.noemb p{margin:0}
+.now{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:12px 2px 0}
+.now b{display:block;font-size:17px}.now span{color:var(--mute);font-size:14px}.now .cnt{white-space:nowrap}
+.vnote{margin:8px 0 0;color:var(--mute);font-size:15px}
+.plist{list-style:none;margin:14px 0 0;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.plist li+li{border-top:1px solid var(--line)}
+.plist button{width:100%;display:flex;gap:12px;align-items:center;text-align:left;background:var(--s1);color:var(--ink);border:0;padding:12px 14px;min-height:52px}
+.plist button:hover{background:var(--s2)}
+.plist button[aria-current]{background:var(--s2);box-shadow:inset 3px 0 0 var(--acc)}
+.plist i{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--mute);font-size:13px;font-weight:600}
+.plist button[aria-current] i{background:var(--acc);color:var(--bg)}
+.plist small{display:block;color:var(--mute);font-size:13px}
+@media(max-width:600px){.player{margin-inline:calc(-1*max(4vw,16px))}.screen{border-radius:0;border-inline:0}.now,.vnote{padding-inline:max(4vw,16px)}.plist{margin-inline:max(4vw,16px)}}
 .obj{color:var(--ink);font-size:17px;margin:14px 0 0}
 .badge{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;margin-right:8px;vertical-align:2px}
 .badge.p{background:var(--lil);color:var(--bg)}.badge.r{background:#ffd166;color:var(--bg)}
@@ -189,7 +205,8 @@ th{color:var(--lil);font-weight:600;font-size:14px}
 
 <script>
 {
-const T=(p,t,n)=>({u:'https://resolume.com/training/'+p,t,a:'Resolume Video Training (oficial, inglés)',n});
+const VM={"2/10/59": "301580579", "2/11/67": "301582067", "2/10/61": "301580840", "2/12/71": "301582844", "2/10/60": "301580701", "2/8/44": "301578919", "2/8/46": "301579148", "2/12/70": "301582513", "2/9/51": "301579600", "2/12/72": "301582972", "2/11/68": "301582244", "2/11/69": "301582364", "2/11/66": "301581942", "2/9/52": "301579670", "2/13/74": "301797279", "2/14/81": "302222247", "2/8/42": "301578727", "2/12/73": "301583105", "2/11/63": "301581148", "2/14/80": "302222024", "2/8/47": "301579266", "2/8/43": "301578823", "2/9/55": "301580016", "2/10/62": "301580991", "2/9/56": "301580136", "2/9/54": "301579899", "2/9/50": "301579499", "2/14/79": "302221704", "2/9/53": "301579800", "2/11/65": "301581865", "2/8/45": "301578998", "2/9/49": "301579369", "2/9/57": "301580274", "2/10/58": "301580412", "2/11/64": "301581725"};
+const T=(p,t,n)=>({vm:VM[p],t,a:'Resolume Video Training · oficial · inglés',n});
 const Y=(y,t,a,n)=>({y,t,a,n});
 const L=(u,t,a,n)=>({u,t,a,n});
 const D=(f,t,n)=>({u:'recursos/'+f,t,n,dl:1});
@@ -516,7 +533,7 @@ const M=[
   c:['Los 8 loops parecen de la misma familia.'],
   d:'Pack de 8 loops y un set de 10 minutos con al menos la mitad de contenido propio.'}]},
 {n:'Loops 3D',w:'Semanas 12-14',L:[
- {id:'6-1',t:'Lo básico de Blender',m:270,o:'Moverte por Blender, crear objetos, darles material y renderizar.',v:[L('https://www.blenderguru.com/tutorials/blender-donut-v5-tutorial','Curso del donut, Blender 5.0','Blender Guru · inglés','Hasta la parte de animación.')],r:[W('https://www.blender.org/download/','Blender','Gratis. Descarga la versión para Mac con Apple Silicon.')],h:[
+ {id:'6-1',t:'Lo básico de Blender',m:270,o:'Moverte por Blender, crear objetos, darles material y renderizar.',v:[Y('z-Xl9tGqH14','Curso del donut para Blender 5.0','Blender Guru · inglés','Es largo: míralo por partes y para al llegar a la animación.')],r:[W('https://www.blender.org/download/','Blender','Gratis. Descarga la versión para Mac con Apple Silicon.')],h:[
   'Descarga e instala Blender.',
   'Haz el donut a la vez que el vídeo, no lo mires sin hacerlo.',
   'Para al llegar a la parte de animación.'],
@@ -703,9 +720,12 @@ function home(){
   document.getElementById('nextcard').innerHTML=nx?'<div><p class="kick">Siguiente · Módulo '+nx.mi+' · '+esc(M[nx.mi].n)+'</p><h2>'+esc(num(nx)+' '+nx.t)+'</h2><p style="color:var(--mute);margin:.4em 0 0">'+fmt(nx.m)+(nx.k?' · '+KN[nx.k]:'')+'</p></div><a class="btn" href="#c'+nx.id+'">Ir a la clase</a>':'<div><h2>Curso terminado</h2><p style="color:var(--mute)">Ahora toca buscar tu primer bolo.</p></div>';
   document.getElementById('mods').innerHTML=M.map((m,i)=>{const d=m.L.filter(l=>S.done[l.id]).length;return '<div class="mod"><div class="meta"><span>Módulo '+i+' · '+m.w+'</span><span>'+d+'/'+m.L.length+'</span></div><h3>'+esc(m.n)+'</h3><div class="mini"><div style="width:'+Math.round(d/m.L.length*100)+'%"></div></div><ol>'+m.L.map(l=>'<li><a href="#c'+l.id+'"><i class="dot'+(S.done[l.id]?' on':'')+'"></i><span>'+esc(num(l)+' '+l.t)+tag(l)+'</span><small>'+fmt(l.m)+'</small></a></li>').join('')+'</ol></div>'}).join('');
 }
-function vid(v,k){
-  if(v.y){const yt='https://www.youtube.com/watch?v='+v.y;return '<div class="vid"><div class="thumb" id="th'+k+'">'+play+'</div><div class="t">'+esc(v.t)+'</div><div class="a">'+esc(v.a)+' · YouTube</div>'+(v.n?'<div class="n">'+esc(v.n)+'</div>':'')+'<div class="go">'+(embeds?'<button data-y="'+v.y+'" data-k="'+k+'">Ver aquí</button>':'')+'<a href="'+yt+'" target="_blank" rel="noopener">Abrir en YouTube</a></div></div>'}
-  return '<div class="vid ln"><div class="thumb">'+link+'</div><div class="t">'+esc(v.t)+'</div><div class="a">'+esc(v.a)+'</div>'+(v.n?'<div class="n">'+esc(v.n)+'</div>':'')+'<div class="go"><a href="'+v.u+'" target="_blank" rel="noopener">Abrir</a></div></div>'
+const src=v=>v.y?'https://www.youtube-nocookie.com/embed/'+v.y+'?rel=0&modestbranding=1&cc_load_policy=1&hl=es':'https://player.vimeo.com/video/'+v.vm+'?title=0&byline=0&portrait=0&dnt=1&color=ff5233';
+function player(l){
+  const v=l.v,cur=Math.min(+(S.vid&&S.vid[l.id])||0,v.length-1),c=v[cur];
+  const scr=embeds?'<iframe src="'+src(c)+'" title="'+esc(c.t)+'" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>':'<div class="noemb"><p>Los vídeos se ven dentro de la web del curso.</p><a class="btn" href="https://rikicastro.github.io/curso-vj/#c'+l.id+'">Abrir esta clase en la web del curso</a></div>';
+  return '<section class="player"><div class="screen">'+scr+'</div><div class="now"><div><b>'+esc(c.t)+'</b><span>'+esc(c.a)+'</span></div>'+(v.length>1?'<span class="cnt">Vídeo '+(cur+1)+' de '+v.length+'</span>':'')+'</div>'+(c.n?'<p class="vnote">'+esc(c.n)+'</p>':'')
+  +(v.length>1?'<ol class="plist">'+v.map((x,k)=>'<li><button data-pv="'+k+'"'+(k===cur?' aria-current="true"':'')+'><i>'+(k+1)+'</i><span>'+esc(x.t)+'<small>'+esc(x.a)+'</small></span></button></li>').join('')+'</ol>':'')+'</section>';
 }
 function lesson(id){
   const i=ALL.findIndex(l=>l.id===id);if(i<0)return show('inicio');
@@ -716,9 +736,10 @@ function lesson(id){
   const ck=(key,txt)=>'<div class="chk"><input type="checkbox" id="s'+key.replace(':','_')+'" data-s="'+key+'"'+(S.steps[key]?' checked':'')+'><label for="s'+key.replace(':','_')+'">'+esc(txt)+'</label></div>';
   const dl=r=>'<div class="dl">'+(r.dl?dlico:link)+'<div class="t">'+esc(r.t)+'</div>'+(r.n?'<div class="n">'+esc(r.n)+'</div>':'')+'<a class="'+(r.dl?'get':'')+'" href="'+r.u+'"'+(r.dl?' download':' target="_blank" rel="noopener"')+'>'+(r.dl?'Descargar':'Abrir web')+'</a></div>';
   document.getElementById('art').innerHTML='<p class="kick">'+(l.k?'<span class="badge '+l.k+'">'+KN[l.k]+'</span>':'')+'Módulo '+l.mi+' · '+esc(m.n)+' · '+m.w+'</p><h1 class="ltitle">'+esc(num(l)+' '+l.t)+'</h1><div class="lmeta"><span>'+fmt(l.m)+'</span><span>Clase '+(i+1)+' de '+ALL.length+'</span>'+(done?'<span style="color:var(--ok)">Completada</span>':'')+'</div>'
+  +(l.v.length?player(l):'')
   +(l.o?'<p class="obj"><b>Objetivo:</b> '+esc(l.o)+'</p>':'')
   +(l.g&&l.g.length?'<section class="sec"><h2>Palabras nuevas</h2><div class="gl">'+l.g.map(k=>'<div><b>'+esc(GL[k][0])+'</b><span>'+esc(GL[k][1])+'</span></div>').join('')+'</div></section>':'')
-  +(l.v.length?'<section class="sec"><h2>Ver</h2><div class="vids">'+l.v.map((v,k)=>vid(v,k)).join('')+'</div></section>':'')
+
   +(l.r&&l.r.length?'<section class="sec"><h2>Descargas y enlaces</h2><div class="dls">'+l.r.map(dl).join('')+'</div></section>':'')
   +'<section class="sec steps"><h2>'+(l.k?'Paso a paso':'Hacer')+'</h2>'+l.h.map((s,k)=>ck(id+':'+k,s)).join('')+'</section>'
   +(l.f?'<section class="sec"><h2>Si algo falla</h2><div class="fails"><ul>'+l.f.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div></section>':'')
@@ -735,7 +756,7 @@ function show(h){
   progress();window.scrollTo(0,0);
 }
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.s){if(t.checked)S.steps[t.dataset.s]=1;else delete S.steps[t.dataset.s];save()}if(t.dataset.x){if(t.checked)S.extra[t.dataset.x]=1;else delete S.extra[t.dataset.x];save()}});
-document.addEventListener('click',e=>{const b=e.target.closest('button[data-y]');if(!b)return;const th=document.getElementById('th'+b.dataset.k);th.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+b.dataset.y+'?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Vídeo"></iframe>';b.remove()});
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-pv]');if(!b)return;const id=location.hash.slice(2);S.vid=S.vid||{};S.vid[id]=+b.dataset.pv;save();show(location.hash.slice(1));const s=document.querySelector('.player');if(s)s.scrollIntoView({block:'start'})});
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)||'inicio'));
 
 const G=[
