@@ -196,14 +196,14 @@ th{color:var(--lil);font-weight:600;font-size:14px}
 .test .ok input{width:20px;height:20px;accent-color:var(--ok)}
 @media(max-width:600px){.test dl{grid-template-columns:1fr;gap:2px}.test dd{margin-bottom:8px}}
 .follow{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:var(--s1);padding:14px 16px}
-.follow h3{font-size:16px;margin:0 0 8px}
+.follow{padding:0 16px}.follow summary{cursor:pointer;font-weight:600;padding:12px 0;list-style:none;display:flex;justify-content:space-between;align-items:center}.follow summary::-webkit-details-marker{display:none}.follow summary span{color:var(--mute);font-weight:400;font-size:14px}.follow summary::after{content:'+';color:var(--acc);font-size:20px;margin-left:12px}.follow[open] summary::after{content:'−'}.follow[open]{padding-bottom:12px}.follow summary span{margin-left:auto}
 .follow ol{list-style:none;margin:0;padding:0}
 .follow li+li{border-top:1px solid var(--line)}
 .follow button{width:100%;display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;text-align:left;background:none;border:0;color:var(--ink);padding:9px 4px;min-height:44px;align-items:baseline}
 .follow button:hover{background:var(--s2)}
 .follow b{font-variant-numeric:tabular-nums;color:var(--acc);font-weight:600}
 .follow .fnote{color:var(--mute);font-size:13px;margin:8px 0 0}
-.lead2{color:var(--mute);margin:-4px 0 10px;font-size:15px}
+
 .obj{color:var(--ink);font-size:18px;line-height:1.6;margin:16px 0 0}
 .badge{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;margin-right:8px;vertical-align:2px}
 .badge.p{background:var(--lil);color:var(--bg)}.badge.r{background:#ffd166;color:var(--bg)}
@@ -753,7 +753,7 @@ const src=v=>v.y?'https://www.youtube-nocookie.com/embed/'+v.y+'?rel=0&modestbra
 function player(l){
   const v=l.v,cur=Math.min(+(S.vid&&S.vid[l.id])||0,v.length-1),c=v[cur];
   const scr=embeds?'<iframe src="'+src(c)+'" title="'+esc(c.t)+'" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>':'<div class="noemb"><p>Los vídeos se ven dentro de la web del curso.</p><a class="btn" href="https://rikicastro.github.io/curso-vj/#c'+l.id+'">Abrir esta clase en la web del curso</a></div>';
-  return '<section class="player"><div class="screen" data-yt="'+(c.y?1:0)+'" data-src="'+esc(src(c))+'">'+scr+'</div><div class="now"><div><b>'+esc(c.t)+'</b><span>'+esc(c.a)+'</span></div>'+(v.length>1?'<span class="cnt">Vídeo '+(cur+1)+' de '+v.length+'</span>':'')+'</div>'+(v.length>1?'<ol class="plist">'+v.map((x,k)=>'<li><button data-pv="'+k+'"'+(k===cur?' aria-current="true"':'')+'><i>'+(k+1)+'</i><span>'+esc(x.t)+'<small>'+esc(x.a)+'</small></span></button></li>').join('')+'</ol>':'')+(c.n?'<p class="vnote">'+esc(c.n)+'</p>':'')+(()=>{const G=GUIDE[vkey(c)];if(!G)return '';if(G.s)return '<div class="follow"><h3>Sigue el vídeo</h3>'+(G.n?'<p class="vnote">'+esc(G.n)+'</p>':'')+'<ol>'+G.s.map(x=>'<li><button data-seek="'+x[0]+'"><b>'+x[1]+'</b><span>'+esc(x[2])+'</span></button></li>').join('')+'</ol><p class="fnote">Pulsa un minuto para saltar a ese momento del vídeo.</p></div>';return '<p class="vnote">Vídeo de '+mmss(G.d)+'. De qué va: '+esc(G.sum)+' Resolume no publica la transcripción de estos vídeos, así que no hay guía minuto a minuto.</p>'})()
+  return '<section class="player"><div class="screen" data-yt="'+(c.y?1:0)+'" data-src="'+esc(src(c))+'">'+scr+'</div><div class="now"><div><b>'+esc(c.t)+'</b><span>'+esc(c.a)+'</span></div>'+(v.length>1?'<span class="cnt">Vídeo '+(cur+1)+' de '+v.length+'</span>':'')+'</div>'+(v.length>1?'<ol class="plist">'+v.map((x,k)=>'<li><button data-pv="'+k+'"'+(k===cur?' aria-current="true"':'')+'><i>'+(k+1)+'</i><span>'+esc(x.t)+'<small>'+esc(x.a)+'</small></span></button></li>').join('')+'</ol>':'')+(c.n?'<p class="vnote">'+esc(c.n)+'</p>':'')+(()=>{const G=GUIDE[vkey(c)];if(!G)return '';if(G.s)return '<details class="follow"><summary>Sigue el vídeo <span>'+G.s.length+' momentos</span></summary>'+(G.n?'<p class="vnote">'+esc(G.n)+'</p>':'')+'<ol>'+G.s.map(x=>'<li><button data-seek="'+x[0]+'"><b>'+x[1]+'</b><span>'+esc(x[2])+'</span></button></li>').join('')+'</ol><p class="fnote">Pulsa un minuto para saltar a ese momento.</p></details>';return '<p class="vnote">'+mmss(G.d)+' · '+esc(G.sum)+'</p>'})()
   +'</section>';
 }
 function lesson(id){
@@ -770,7 +770,7 @@ function lesson(id){
   +(l.g&&l.g.length?'<section class="sec"><h2>Palabras nuevas</h2><div class="gl">'+l.g.map(k=>'<div><b>'+esc(GL[k][0])+'</b><span>'+esc(GL[k][1])+'</span></div>').join('')+'</div></section>':'')
 
   +(l.r&&l.r.length?'<section class="sec"><h2>Descargas y enlaces</h2><div class="dls">'+l.r.map(dl).join('')+'</div></section>':'')
-  +'<section class="sec steps"><h2>'+(l.v.length&&!l.k?'Ahora hazlo tú':'Paso a paso')+'</h2>'+(l.v.length&&!l.k?'<p class="lead2">Cuando acabes el vídeo, practica esto en tu ordenador. Es un ejercicio aparte: no sigue el vídeo paso a paso.</p>':'')+'<ol class="stp">'+l.h.map((s,k)=>{const a=Array.isArray(s)?s:[s,''];const key=id+':'+k,kk=key.replace(':','_');return '<li><input type="checkbox" id="s'+kk+'" data-s="'+key+'"'+(S.steps[key]?' checked':'')+'><label for="s'+kk+'"><b class="n">'+(k+1)+'</b><span>'+esc(a[0])+(a[1]?'<em>'+esc(a[1])+'</em>':'')+'</span></label></li>'}).join('')+'</ol></section>'
+  +'<section class="sec steps"><h2>'+(l.v.length&&!l.k?'Ahora hazlo tú':'Paso a paso')+'</h2>'+'<ol class="stp">'+l.h.map((s,k)=>{const a=Array.isArray(s)?s:[s,''];const key=id+':'+k,kk=key.replace(':','_');return '<li><input type="checkbox" id="s'+kk+'" data-s="'+key+'"'+(S.steps[key]?' checked':'')+'><label for="s'+kk+'"><b class="n">'+(k+1)+'</b><span>'+esc(a[0])+(a[1]?'<em>'+esc(a[1])+'</em>':'')+'</span></label></li>'}).join('')+'</ol></section>'
   +(l.f?'<section class="sec"><h2>Si algo falla</h2><div class="fails"><ul>'+l.f.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div></section>':'')
   +'<section class="sec"><h2>Comprueba que te ha salido</h2><div class="tests">'+l.c.map((x,k)=>{const key=id+':c'+k,kk=key.replace(':','_');return '<div class="test"><dl><dt>Haz esto</dt><dd>'+esc(x[0])+'</dd><dt>Te ha salido si</dt><dd>'+esc(x[1])+'</dd>'+(x[2]?'<dt>Si no</dt><dd>'+esc(x[2])+'</dd>':'')+'</dl><label class="ok"><input type="checkbox" id="s'+kk+'" data-s="'+key+'"'+(S.steps[key]?' checked':'')+'> Me ha salido</label></div>'}).join('')+'</div></section>'
   +(l.d?'<section class="sec"><h2>Entregable del módulo</h2><div class="deliv">'+esc(l.d)+'</div></section>':'')
